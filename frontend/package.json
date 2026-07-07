@@ -1,0 +1,6 @@
+{
+  "name": "excellence-shopping-hub-frontend",
+  "private": true,
+  "scripts": {"dev": "vite"},
+  "devDependencies": {"vite": "^5.4.10", "@vitejs/plugin-react": "^4.3.1"}
+}

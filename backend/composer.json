@@ -1,0 +1,4 @@
+{
+  "name": "excellence/shopping-hub",
+  "require": {"php": "^8.2"}
+}
