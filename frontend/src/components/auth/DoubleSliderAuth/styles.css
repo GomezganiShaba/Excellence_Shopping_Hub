@@ -1,0 +1,67 @@
+.auth-page { min-height: 100vh; display: grid; align-items: center; padding: 1rem 0; background: #f6f5f7; box-sizing: border-box; }
+.double-slider-auth { --accent: #e85f4c; --accent-dark: #e14658; width: calc(100% - 1.5rem); margin: 0 auto; overflow: hidden; border-radius: .7rem; background: #fff; box-shadow: 0 .65rem 1.5rem rgb(0 0 0 / 12%); color: #28232a; font-family: Poppins, Montserrat, "Segoe UI", sans-serif; }
+
+/* Mobile first: stacked panels and a vertical crossfade. */
+.auth-forms { display: grid; order: 2; }
+.auth-panel { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; padding: 1.75rem 1.25rem; text-align: center; transition: opacity .32s ease, transform .32s ease; }
+.auth-sign-in { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.auth-sign-up { opacity: 0; transform: translateY(.8rem); pointer-events: none; }
+.double-slider-auth.is-sign-up .auth-sign-in { opacity: 0; transform: translateY(-.8rem); pointer-events: none; }
+.double-slider-auth.is-sign-up .auth-sign-up { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+.auth-form { width: 100%; display: grid; gap: .8rem; }
+.auth-form h1 { margin: 0; font-size: clamp(1.6rem, 7vw, 2rem); line-height: 1.15; }
+.auth-form > p { margin: 0 0 .35rem; color: #706a70; font-size: .9rem; line-height: 1.45; }
+.auth-form label { display: grid; gap: .35rem; color: #554e55; font-size: .9rem; font-weight: 600; text-align: left; }
+.auth-form label span { color: #c23240; font-size: .82rem; font-weight: 500; }
+.auth-form input { width: 100%; min-height: 2.75rem; box-sizing: border-box; border: 0; border-radius: .3rem; outline: 0; background: #eee; padding: .75rem .85rem; color: #302a31; font: .95rem Poppins, Montserrat, "Segoe UI", sans-serif; }
+.auth-form input[aria-invalid="true"] { box-shadow: 0 0 0 2px rgb(194 50 64 / 30%); }
+.auth-form input:focus { box-shadow: 0 0 0 2px rgb(232 95 76 / 34%); }
+.auth-form-error { margin: 0; border-radius: .3rem; background: #fff0f1; color: #af2634 !important; padding: .7rem .8rem; font-size: .86rem !important; text-align: left; }
+.auth-form button, .auth-overlay button { min-height: 2.75rem; border-radius: 999px; padding: .72rem 1.85rem; font: 700 .78rem Poppins, Montserrat, "Segoe UI", sans-serif; letter-spacing: .075em; text-transform: uppercase; cursor: pointer; }
+.auth-form button { margin-top: .35rem; border: 0; background: var(--accent); color: #fff; box-shadow: 0 .28rem .65rem rgb(225 70 88 / 24%); }
+.auth-form button:disabled { cursor: wait; opacity: .72; }
+.social-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; width: 100%; margin-top: 1rem; }
+.social-buttons button { min-height: 2.75rem; flex: 1 1 8.5rem; border: 1px solid #dedade; border-radius: 999px; background: #fff; color: #4b434b; padding: .65rem .8rem; font: 600 .82rem Poppins, Montserrat, "Segoe UI", sans-serif; cursor: pointer; }
+
+.auth-overlay { position: relative; order: 1; min-height: 11.5rem; overflow: hidden; background: linear-gradient(135deg, #f6577b 0%, var(--accent-dark) 100%); color: #fff; }
+.auth-overlay-inner { position: relative; height: 100%; }
+.auth-message { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem 1.25rem; text-align: center; transition: opacity .32s ease, transform .32s ease; }
+.auth-message-sign-up { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.auth-message-sign-in { opacity: 0; transform: translateY(.8rem); pointer-events: none; }
+.double-slider-auth.is-sign-up .auth-message-sign-up { opacity: 0; transform: translateY(-.8rem); pointer-events: none; }
+.double-slider-auth.is-sign-up .auth-message-sign-in { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.auth-message h2 { margin: 0; font-size: clamp(1.55rem, 6.5vw, 2rem); line-height: 1.15; }
+.auth-message p { max-width: 19rem; margin: .7rem 0 1.15rem; color: rgb(255 255 255 / 90%); font-size: .92rem; line-height: 1.5; }
+.auth-overlay button { border: 2px solid #fff; background: transparent; color: #fff; }
+
+@media (min-width: 600px) {
+  .auth-page { padding: 2rem 0; }
+  .double-slider-auth { width: min(92vw, 38rem); border-radius: .9rem; }
+  .auth-panel { padding: 2.5rem 3rem; }
+  .auth-form { max-width: 20rem; }
+  .social-buttons { max-width: 20rem; }
+  .auth-overlay { min-height: 12.5rem; }
+  .auth-message { padding: 2rem; }
+}
+
+/* Desktop enhancement: forms share the card and the gradient overlay slides horizontally. */
+@media (min-width: 1024px) {
+  .auth-page { min-height: 100vh; padding: 2rem; }
+  .double-slider-auth { position: relative; width: min(92vw, 50rem); min-height: 27rem; margin: auto; box-shadow: 0 .9rem 2rem rgb(0 0 0 / 15%); }
+  .auth-forms { position: absolute; inset: 0; display: block; }
+  .auth-panel { position: absolute; inset: 0 auto 0 0; width: 50%; display: flex; padding: 3rem; }
+  .auth-sign-in { z-index: 2; }
+  .auth-sign-up { z-index: 1; opacity: 0; transform: translateX(-16%); }
+  .double-slider-auth.is-sign-up .auth-sign-in { opacity: 0; transform: translateX(100%); }
+  .double-slider-auth.is-sign-up .auth-sign-up { z-index: 3; opacity: 1; transform: translateX(100%); }
+  .auth-overlay { position: absolute; z-index: 10; inset: 0 0 0 50%; width: 50%; min-height: 0; transition: transform .6s ease-in-out; }
+  .double-slider-auth.is-sign-up .auth-overlay { transform: translateX(-100%); }
+  .auth-overlay-inner { width: 200%; transform: translateX(0); transition: transform .6s ease-in-out; }
+  .double-slider-auth.is-sign-up .auth-overlay-inner { transform: translateX(-50%); }
+  .auth-message { width: 50%; padding: 3rem; transition: transform .6s ease-in-out; }
+  .auth-message-sign-up { inset: 0 auto 0 0; opacity: 1; transform: translateX(0); }
+  .auth-message-sign-in { inset: 0 0 0 auto; opacity: 1; transform: translateX(0); }
+  .double-slider-auth.is-sign-up .auth-message-sign-up { pointer-events: none; }
+  .double-slider-auth:not(.is-sign-up) .auth-message-sign-in { pointer-events: none; }
+}

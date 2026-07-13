@@ -1,1 +1,2 @@
-export {};
+import { apiClient } from '../client'
+export const orderApi = { list: (params?: Record<string, string | number>) => apiClient.get('/orders', { params }), get: (id: string) => apiClient.get(`/orders/${id}`), create: (data: unknown) => apiClient.post('/orders', data), update: (id: string, data: unknown) => apiClient.patch(`/orders/${id}`, data), remove: (id: string) => apiClient.delete(`/orders/${id}`) }

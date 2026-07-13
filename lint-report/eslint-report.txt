@@ -1,2 +1,10 @@
 ESLint Report
 
+File: c:\Users\Trappie21 Farook\Documents\GitHub\Excellence_Shopping_Hub\frontend\vite.config.ts
+  [1, 30] Strings must use singlequote. (quotes)
+  [2, 19] Strings must use singlequote. (quotes)
+
+File: c:\Users\Trappie21 Farook\Documents\GitHub\Excellence_Shopping_Hub\frontend\tailwind.config.js
+  [1, 30] Strings must use singlequote. (quotes)
+  [1, 46] Strings must use singlequote. (quotes)
+

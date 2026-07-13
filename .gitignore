@@ -1,3 +1,7 @@
 node_modules/
 backend/vendor/
 backend/.env
+backend/storage/logs/*
+!backend/storage/logs/.gitignore
+backend/bootstrap/cache/*
+!backend/bootstrap/cache/.gitignore

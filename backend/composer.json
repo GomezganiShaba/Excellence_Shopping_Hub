@@ -1,4 +1,11 @@
 {
   "name": "excellence/shopping-hub",
-  "require": {"php": "^8.2"}
+  "require": {"php": "^8.2",
+    "laravel/framework": "12.*",
+    "laravel/sanctum": "4.*"},
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  }
 }
