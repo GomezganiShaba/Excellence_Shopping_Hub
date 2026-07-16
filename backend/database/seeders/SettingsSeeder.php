@@ -4,13 +4,15 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class SettingsSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('system_settings')->insert([
+        $settings = [
             [
+                'id' => (string) Str::uuid(),
                 'group' => 'general',
                 'key' => 'company_name',
                 'value' => 'Excellence Shopping Hub',
@@ -21,6 +23,7 @@ class SettingsSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
+                'id' => (string) Str::uuid(),
                 'group' => 'general',
                 'key' => 'company_email',
                 'value' => 'info@excellencehub.com',
@@ -31,6 +34,7 @@ class SettingsSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
+                'id' => (string) Str::uuid(),
                 'group' => 'orders',
                 'key' => 'default_commission_rate',
                 'value' => '5.00',
@@ -40,7 +44,14 @@ class SettingsSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
-        ]);
+        ];
+
+        foreach ($settings as $setting) {
+            DB::table('system_settings')->updateOrInsert(
+                ['group' => $setting['group'], 'key' => $setting['key']],
+                $setting
+            );
+        }
     }
 }
 

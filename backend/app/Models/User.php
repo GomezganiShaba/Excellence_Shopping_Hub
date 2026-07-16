@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\LoginHistory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -62,5 +63,10 @@ class User extends Authenticatable
     public function inspections()
     {
         return $this->hasMany(QualityControl::class, 'inspector_id');
+    }
+
+    public function loginHistories()
+    {
+        return $this->hasMany(LoginHistory::class);
     }
 }

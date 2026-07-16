@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -34,7 +33,7 @@ return new class extends Migration
             $table->index(['company_name', 'contact_person']);
 
             // Full-text search
-            $table->index(['company_name', 'contact_person', 'email'], 'suppliers_search_idx')->algorithm('gin');
+            $table->index(['company_name', 'contact_person', 'email'], 'suppliers_search_idx');
         });
 
         DB::statement("COMMENT ON TABLE suppliers IS 'Supplier/vendor directory'");

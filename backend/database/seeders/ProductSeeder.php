@@ -68,31 +68,51 @@ class ProductSeeder extends Seeder
         ];
 
         foreach ($sampleProducts as $productData) {
-            Product::create([
-                'category_id' => $categories->random(),
-                'supplier_id' => $suppliers->random(),
-                'sku' => $productData['sku'],
-                'name' => $productData['name'],
-                'slug' => Str::slug($productData['name']),
-                'description' => 'High-quality product for commerce operations.',
-                'specifications' => ['material' => 'Premium', 'warranty' => '12 months'],
-                'cost_price' => $productData['cost'],
-                'selling_price' => $productData['selling'],
-                'weight' => rand(1, 10) / 10,
-                'dimensions' => ['length' => 10, 'width' => 10, 'height' => 5, 'unit' => 'cm'],
-                'images' => ['https://via.placeholder.com/640x480'],
-                'variants' => [['name' => 'Color', 'options' => ['Black', 'White']]],
-                'metadata' => ['source' => 'seed'],
-                'stock_quantity' => rand(10, 200),
-                'min_stock_level' => rand(5, 20),
-                'status' => 'active',
-            ]);
+            Product::updateOrCreate(
+                ['sku' => $productData['sku']],
+                [
+                    'category_id' => $categories->random(),
+                    'supplier_id' => $suppliers->random(),
+                    'name' => $productData['name'],
+                    'slug' => Str::slug($productData['name']),
+                    'description' => 'High-quality product for commerce operations.',
+                    'specifications' => ['material' => 'Premium', 'warranty' => '12 months'],
+                    'cost_price' => $productData['cost'],
+                    'selling_price' => $productData['selling'],
+                    'weight' => rand(1, 10) / 10,
+                    'dimensions' => ['length' => 10, 'width' => 10, 'height' => 5, 'unit' => 'cm'],
+                    'images' => ['https://via.placeholder.com/640x480'],
+                    'variants' => [['name' => 'Color', 'options' => ['Black', 'White']]],
+                    'metadata' => ['source' => 'seed'],
+                    'stock_quantity' => rand(10, 200),
+                    'min_stock_level' => rand(5, 20),
+                    'status' => 'active',
+                ]
+            );
         }
 
-        Product::factory(30)->create([
-            'category_id' => $categories->random(),
-            'supplier_id' => $suppliers->random(),
-            'status' => 'active',
-        ]);
+        for ($i = 1; $i <= 30; $i++) {
+            Product::updateOrCreate(
+                ['sku' => 'SKU-SEED-'.str_pad($i, 4, '0', STR_PAD_LEFT)],
+                [
+                    'category_id' => $categories->random(),
+                    'supplier_id' => $suppliers->random(),
+                    'name' => 'Seed Product '.$i,
+                    'slug' => 'seed-product-'.$i,
+                    'description' => 'Seeded product entry for testing.',
+                    'specifications' => ['material' => 'Standard', 'warranty' => '12 months'],
+                    'cost_price' => 10 + $i,
+                    'selling_price' => 20 + $i,
+                    'weight' => 0.5 + ($i * 0.01),
+                    'dimensions' => ['length' => 10, 'width' => 10, 'height' => 5, 'unit' => 'cm'],
+                    'images' => ['https://via.placeholder.com/640x480'],
+                    'variants' => [['name' => 'Color', 'options' => ['Black', 'White']]],
+                    'metadata' => ['source' => 'seed'],
+                    'stock_quantity' => 50 + $i,
+                    'min_stock_level' => 5,
+                    'status' => 'active',
+                ]
+            );
+        }
     }
 }

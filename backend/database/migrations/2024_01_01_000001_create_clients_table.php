@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -37,10 +36,7 @@ return new class extends Migration
             $table->index(['total_spent', 'total_orders']);
 
             // Full-text search index
-            $table->index(['company_name', 'contact_person', 'email'], 'clients_search_idx')->algorithm('gin');
-
-            // Partial index for active clients
-            $table->index(['client_type', 'total_spent'])->where('status', 'active');
+            $table->index(['company_name', 'contact_person', 'email'], 'clients_search_idx');
         });
 
         DB::statement("COMMENT ON TABLE clients IS 'Client directory for B2B and B2C customers'");

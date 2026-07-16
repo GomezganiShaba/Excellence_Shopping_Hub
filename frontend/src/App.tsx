@@ -4,7 +4,7 @@ import { Toaster } from 'react-hot-toast'
 import { BrowserRouter } from 'react-router-dom'
 import { store } from './store/store'
 import { AppRoutes } from './routes/AppRoutes'
-import { AuthProvider } from './contexts/AuthContext'
+import { AuthProvider } from './contexts/AuthProvider'
 import './index.css'
 
 const queryClient = new QueryClient({

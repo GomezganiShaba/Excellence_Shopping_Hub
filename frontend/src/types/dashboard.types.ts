@@ -1,1 +1,34 @@
-export {};
+export interface RevenueTrendPoint {
+  date: string
+  value: number
+}
+
+export interface OrderStatistic {
+  status: string
+  count: number
+}
+
+export interface LoginAttempt {
+  id: string
+  email: string
+  device_name: string
+  ip_address: string
+  user_agent: string
+  was_successful: boolean
+  created_at: string
+}
+
+export interface DashboardData {
+  totalRevenue: number
+  revenueChange: number
+  activeOrders: number
+  orderBreakdown: Record<string, number>
+  totalClients: number
+  newClients: number
+  profitMargin: number
+  totalCost: number
+  revenueTrend: RevenueTrendPoint[]
+  orderStats: OrderStatistic[]
+  recentOrders: Array<Record<string, unknown>>
+  recentLoginAttempts: LoginAttempt[]
+}

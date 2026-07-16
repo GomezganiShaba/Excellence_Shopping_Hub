@@ -35,10 +35,23 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($users as $user) {
-            User::create($user);
+            User::updateOrCreate(
+                ['email' => $user['email']],
+                $user
+            );
         }
 
-        User::factory(10)->create();
+        for ($i = 0; $i < 10; $i++) {
+            User::updateOrCreate(
+                ['email' => 'seed-user-'.$i.'@excellence.com'],
+                [
+                    'name' => 'Seed User '.$i,
+                    'password' => Hash::make('password123'),
+                    'role' => $i % 2 === 0 ? 'manager' : 'staff',
+                    'is_active' => true,
+                ]
+            );
+        }
     }
 }
 

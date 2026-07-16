@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -83,7 +82,7 @@ return new class extends Migration
                   ->where('status', 'delivered');
 
             // Full-text search
-            $table->index(['order_number', 'tracking_number'], 'orders_search_idx')->algorithm('gin');
+            $table->index(['order_number', 'tracking_number'], 'orders_search_idx');
         });
 
         DB::statement("COMMENT ON TABLE orders IS 'Main orders table with full lifecycle tracking'");

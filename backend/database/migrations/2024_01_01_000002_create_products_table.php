@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -37,7 +36,7 @@ return new class extends Migration
             $table->index(['cost_price', 'selling_price']);
 
             // Full-text search
-            $table->index(['name', 'description', 'sku'], 'products_search_idx')->algorithm('gin');
+            $table->index(['name', 'description', 'sku'], 'products_search_idx');
 
             // Partial index for active products
             $table->index(['category_id', 'selling_price'])->where('status', 'active');

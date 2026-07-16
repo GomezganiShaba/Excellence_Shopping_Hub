@@ -1,5 +1,24 @@
-import type { ReactNode } from 'react'
-import { Footer } from './Footer'
-import { Header } from './Header'
-import { Sidebar } from './Sidebar'
-export function DashboardLayout({ children }: { children: ReactNode }) { return <><Header /><Sidebar /><main>{children}</main><Footer /></> }
+import React, { useState } from 'react';
+import { Sidebar } from './Sidebar';
+import { Header } from './Header';
+
+interface DashboardLayoutProps {
+  children: React.ReactNode;
+  title?: string;
+}
+
+export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, title }) => {
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  return (
+    <div className="flex h-screen bg-gray-50">
+      <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <Header title={title} />
+        <main className="flex-1 overflow-y-auto p-6">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+};

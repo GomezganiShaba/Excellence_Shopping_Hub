@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -15,7 +14,6 @@ return new class extends Migration
             $table->timestamp('created_at')->nullable();
             $table->timestamp('expires_at')->nullable();
 
-            $table->index(['email', 'token']);
             $table->primary(['email', 'token']);
         });
 
