@@ -26,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({ title }) => {
     const breadcrumbs = [{ name: 'Home', href: '/' }];
     let currentHref = '';
     
-    paths.forEach((path, index) => {
+    paths.forEach((path) => {
       currentHref += `/${path}`;
       const name = path.charAt(0).toUpperCase() + path.slice(1).replace('-', ' ');
       breadcrumbs.push({ name, href: currentHref });

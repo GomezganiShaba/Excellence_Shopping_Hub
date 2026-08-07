@@ -74,7 +74,7 @@ return new class extends Migration
             $table->index(['total_amount', 'order_date']);
 
             // Partial index for active orders
-            $table->index(['status', 'order_date'])
+            $table->index(['status', 'order_date'], 'orders_active_status_order_date_idx')
                   ->whereIn('status', ['pending', 'sourcing', 'purchasing', 'quality_control', 'shipping']);
 
             // Partial index for delivered orders (for reporting)

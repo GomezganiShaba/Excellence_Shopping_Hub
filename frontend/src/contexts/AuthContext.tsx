@@ -1,14 +1,15 @@
 import { createContext } from 'react'
 import type { AuthCredentials, AuthUser, RegisterCredentials } from '../types/auth.types'
 
-type AuthAction<T> = (credentials: T) => Promise<void>
-
 export interface AuthContextValue {
   user: AuthUser | null
   ready: boolean
-  login: AuthAction<AuthCredentials>
-  register: AuthAction<RegisterCredentials>
+  isLoading: boolean
+  error: string | null
+  login: (credentials: AuthCredentials) => Promise<void>
+  register: (credentials: RegisterCredentials) => Promise<void>
   logout: () => Promise<void>
+  clearError: () => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

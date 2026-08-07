@@ -1,93 +1,212 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
-import { Button } from '../../components/common/UI/Button/Button';
+import { FormInput } from '../../components/common/UI/Input/FormInput';
+import { GradientButton } from '../../components/common/UI/Button/GradientButton';
+import { GlassCard } from '../../components/common/UI/Card/GlassCard';
 import { toast } from 'react-hot-toast';
+import { motion } from 'framer-motion';
+import {
+  EnvelopeIcon,
+  LockClosedIcon,
+  EyeIcon,
+  EyeSlashIcon,
+} from '@heroicons/react/24/outline';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  // Load remembered email on mount
+  useEffect(() => {
+    const savedEmail = localStorage.getItem('remembered_email');
+    if (savedEmail) {
+      setEmail(savedEmail);
+      setRememberMe(true);
+    }
+  }, []);
+
+  const validate = () => {
+    const newErrors: { email?: string; password?: string } = {};
+    if (!email) {
+      newErrors.email = 'Email address is required';
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+
+    if (!password) {
+      newErrors.password = 'Password is required';
+    } else if (password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
+    e.preventDefault();
+    if (!validate()) return;
+    setIsLoading(true);
 
     try {
-      await login({ email, password })
-      toast.success('Welcome back!')
-      navigate('/')
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Login failed'
-      toast.error(message)
+      await login({ email, password });
+      
+      if (rememberMe) {
+        localStorage.setItem('remembered_email', email);
+      } else {
+        localStorage.removeItem('remembered_email');
+      }
+
+      toast.success('Authentication successful. Welcome back!');
+      navigate('/');
+    } catch (error: any) {
+      const message = error.response?.data?.message || error.message || 'Login failed';
+      toast.error(message);
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-excellence-dark to-excellence-navy">
-      <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-2xl shadow-2xl">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-excellence-dark">
-            Excellence Shopping Hub
-          </h1>
-          <p className="mt-2 text-gray-600">Internal Operations Dashboard</p>
-        </div>
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-[#FAF9F6] via-[#F4F3EF] to-[#EAE6DF] font-sans antialiased text-slate-800 relative overflow-hidden px-4 py-12">
+      {/* Subtle Warm Background Glow Elements */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#C9A84C]/5 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none animate-pulse-glow" style={{ animationDelay: '-4s' }} />
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700">
-                Email Address
-              </label>
-              <input
+      <div className="w-full max-w-md flex flex-col items-center relative z-10">
+        
+        {/* Brand/Logo Header */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col items-center gap-3 mb-6 text-center"
+        >
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#C9A84C] to-[#B3973E] flex items-center justify-center shadow-md shadow-[#C9A84C]/15 border border-white/40">
+            <span className="font-extrabold text-[#FAF9F6] text-2xl">E</span>
+          </div>
+          <div>
+            <h1 className="text-lg font-bold tracking-widest text-[#B3973E] uppercase font-heading">
+              EXCELLENCE
+            </h1>
+            <p className="text-[10px] text-slate-500 tracking-wider font-semibold uppercase mt-0.5">
+              SHOPPING HUB
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Central Card with Soft Light Theme Glassmorphism */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="w-full"
+        >
+          <GlassCard className="p-8 sm:p-10 !bg-white/80 !border-white/50 backdrop-blur-md rounded-2xl shadow-xl flex flex-col gap-6">
+            <div className="text-center">
+              <h2 className="text-2xl font-extrabold text-slate-800 tracking-tight font-heading">
+                Welcome Back
+              </h2>
+              <p className="text-sm text-slate-500 mt-2">
+                Access your internal management and operations console.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <FormInput
+                label="Email Address"
                 type="email"
+                required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-excellence-gold focus:border-excellence-gold"
-                placeholder="admin@excellence.com"
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors({ ...errors, email: undefined });
+                }}
+                error={errors.email}
+                placeholder="name@excellencehub.com"
+                icon={<EnvelopeIcon className="w-5 h-5 text-slate-400" />}
               />
-            </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700">
-                Password
-              </label>
-              <input
-                type="password"
+              <FormInput
+                label="Password"
+                type={showPassword ? 'text' : 'password'}
+                required
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-excellence-gold focus:border-excellence-gold"
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (errors.password) setErrors({ ...errors, password: undefined });
+                }}
+                error={errors.password}
                 placeholder="••••••••"
+                icon={<LockClosedIcon className="w-5 h-5 text-slate-400" />}
+                rightElement={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="text-slate-400 hover:text-slate-600 transition-colors focus:outline-none"
+                  >
+                    {showPassword ? (
+                      <EyeSlashIcon className="w-5 h-5" />
+                    ) : (
+                      <EyeIcon className="w-5 h-5" />
+                    )}
+                  </button>
+                }
               />
-            </div>
+
+              <div className="flex items-center justify-between text-xs sm:text-sm">
+                <label className="flex items-center gap-2.5 cursor-pointer text-slate-600 hover:text-slate-800 transition-colors select-none animate-fade-in">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="rounded border border-slate-300 bg-white text-[#C9A84C] focus:ring-[#C9A84C]/50 focus:ring-offset-0 focus:ring-2 w-4 h-4 cursor-pointer accent-[#C9A84C]"
+                  />
+                  Remember me
+                </label>
+                <Link
+                  to="/forgot-password"
+                  className="font-semibold text-[#B3973E] hover:text-[#C9A84C] transition-colors"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+
+              <div className="pt-2">
+                <GradientButton
+                  type="submit"
+                  isLoading={isLoading}
+                  fullWidth
+                  className="bg-gradient-to-r from-[#C9A84C] to-[#B3973E] hover:from-[#D4B65A] hover:to-[#C9A84C] hover:shadow-md hover:shadow-[#C9A84C]/25 text-white font-bold"
+                >
+                  Sign In
+                </GradientButton>
+              </div>
+            </form>
+          </GlassCard>
+        </motion.div>
+
+        {/* Footer Links */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+          className="w-full text-center text-xs text-slate-400 mt-8 border-t border-slate-200/50 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3"
+        >
+          <p>© 2026 Excellence Hub.</p>
+          <div className="flex gap-5">
+            <span className="hover:text-slate-600 cursor-pointer transition-colors">Support</span>
+            <span className="hover:text-slate-600 cursor-pointer transition-colors">Security Policy</span>
           </div>
-
-          <Button
-            type="submit"
-            isLoading={isLoading}
-            fullWidth
-            className="bg-excellence-gold hover:bg-excellence-gold/90"
-          >
-            Sign In
-          </Button>
-
-          <div className="text-sm text-center">
-            <Link to="/forgot-password" className="font-medium text-excellence-gold hover:text-excellence-gold/80">
-              Forgot your password?
-            </Link>
-          </div>
-        </form>
-
-        <div className="mt-6 text-center text-xs text-gray-500">
-          <p>Demo Credentials:</p>
-          <p className="font-mono">admin@excellence.com / password123</p>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

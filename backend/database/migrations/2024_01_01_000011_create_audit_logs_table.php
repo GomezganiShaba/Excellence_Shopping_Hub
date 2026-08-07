@@ -25,7 +25,6 @@ return new class extends Migration
             $table->jsonb('context')->nullable();
             $table->timestamps();
 
-            $table->index(['auditable_type', 'auditable_id']);
             $table->index(['user_id', 'event']);
             $table->index(['created_at', 'event']);
 

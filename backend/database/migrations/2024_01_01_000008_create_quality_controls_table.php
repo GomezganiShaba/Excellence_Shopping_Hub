@@ -38,7 +38,7 @@ return new class extends Migration
             $table->index(['status', 'inspection_date']);
 
             // Partial index for pending inspections
-            $table->index(['order_id', 'status'])->where('status', 'pending');
+            $table->index(['order_id', 'status'], 'quality_controls_pending_status_idx')->where('status', 'pending');
         });
 
         DB::statement("COMMENT ON TABLE quality_controls IS 'Quality control inspections for orders'");

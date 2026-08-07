@@ -12,7 +12,21 @@ class UserSeeder extends Seeder
     {
         $users = [
             [
-                'name' => 'Admin User',
+                'name' => 'System Administrator',
+                'email' => 'admin@excellencehub.com',
+                'password' => Hash::make('admin123456'),
+                'role' => 'admin',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Demo User',
+                'email' => 'demo@excellencehub.com',
+                'password' => Hash::make('demo123456'),
+                'role' => 'staff',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Legacy Admin User',
                 'email' => 'admin@excellence.com',
                 'password' => Hash::make('password123'),
                 'role' => 'admin',
@@ -54,4 +68,3 @@ class UserSeeder extends Seeder
         }
     }
 }
-

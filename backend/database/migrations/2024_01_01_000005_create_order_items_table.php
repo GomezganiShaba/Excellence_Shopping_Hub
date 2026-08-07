@@ -10,17 +10,18 @@ return new class extends Migration
     {
         Schema::create('order_items', function (Blueprint $table) {
             $table->uuid('id')->primary()->default(DB::raw('gen_random_uuid()'));
-            $table->foreignUuid('order_id')
+            $table->uuid('order_id')->index();
+            $table->uuid('product_id')->nullable()->index();
+
+            $table->foreign('order_id')
                   ->references('id')
                   ->on('orders')
-                  ->onDelete('cascade')
-                  ->index();
-            $table->foreignUuid('product_id')
-                  ->nullable()
+                  ->onDelete('cascade');
+
+            $table->foreign('product_id')
                   ->references('id')
                   ->on('products')
-                  ->onDelete('set null')
-                  ->index();
+                  ->onDelete('set null');
             $table->string('product_name')->index();
             $table->string('sku')->nullable()->index();
             $table->text('description')->nullable();

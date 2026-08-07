@@ -50,7 +50,7 @@ export function OrderStatisticsChart({ data }: OrderStatisticsChartProps) {
         position: 'right' as const,
         labels: {
           color: '#475569',
-          font: { family: 'Inter', size: 11, weight: 'semibold' as const },
+          font: { family: 'Inter', size: 11, weight: 'bold' as const },
           usePointStyle: true,
           pointStyle: 'circle',
           padding: 16,

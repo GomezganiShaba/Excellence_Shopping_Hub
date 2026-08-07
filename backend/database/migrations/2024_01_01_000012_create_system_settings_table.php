@@ -54,4 +54,16 @@ return new class extends Migration
                 'key' => 'base_currency',
                 'value' => 'USD',
                 'type' => 'string',
-                'description' => 'Base currency for all
+                'description' => 'Base currency for all transactions',
+                'is_public' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('system_settings');
+    }
+};

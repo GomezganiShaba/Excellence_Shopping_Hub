@@ -14,11 +14,11 @@ export const settingsApi = {
 
   // User Management
   getUsers: (params?: Record<string, string | number>) => 
-    apiClient.get('/settings/users', { params }),
+    apiClient.get('/admin/users', { params }),
   createUser: (data: Record<string, any>) => 
-    apiClient.post('/settings/users', data),
+    apiClient.post('/admin/users', data),
   updateUser: (id: string, data: Record<string, any>) => 
-    apiClient.put(`/settings/users/${id}`, data),
+    apiClient.put(`/admin/users/${id}`, data),
   deleteUser: (id: string) => 
-    apiClient.delete(`/settings/users/${id}`),
+    apiClient.delete(`/admin/users/${id}`),
 };

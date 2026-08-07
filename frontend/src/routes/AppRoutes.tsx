@@ -9,6 +9,7 @@ import { ReportsPage } from '../pages/ReportsPage'
 import { SettingsPage } from '../pages/SettingsPage'
 import { ForgotPasswordPage } from '../pages/Auth/ForgotPasswordPage'
 import { ResetPasswordPage } from '../pages/Auth/ResetPasswordPage'
+import { LoginPage } from '../pages/Auth/LoginPage'
 import { AuthPage } from '../pages/AuthPage'
 import { PrivateRoute } from './PrivateRoute'
 import { PublicRoute } from './PublicRoute'
@@ -16,7 +17,7 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route element={<PublicRoute />}>
-        <Route path="/login" element={<AuthPage />} />
+        <Route path="/login" element={<LoginPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
       </Route>

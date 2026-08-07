@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { clientApi } from '../../api/clients/clientApi';
 import { DashboardLayout } from '../common/Layout/DashboardLayout';

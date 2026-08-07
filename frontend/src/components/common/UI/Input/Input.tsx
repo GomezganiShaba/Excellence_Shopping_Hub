@@ -1,5 +1,4 @@
 import React, { useId } from 'react';
-import classNames from 'classnames';
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -29,14 +28,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             id={inputId}
-            className={classNames(
-              'block w-full text-sm rounded-lg border bg-white px-3 py-2.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:border-transparent',
-              icon && 'pl-10',
+            className={`block w-full text-sm rounded-lg border bg-white px-3 py-2.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:border-transparent ${
+              icon ? 'pl-10' : ''
+            } ${
               error
                 ? 'border-red-300 text-red-900 placeholder-red-300 focus:ring-red-500 focus:border-red-500'
-                : 'border-slate-200 text-slate-800 placeholder-slate-400 focus:ring-excellence-gold focus:border-excellence-gold',
-              className
-            )}
+                : 'border-slate-200 text-slate-800 placeholder-slate-400 focus:ring-excellence-gold focus:border-excellence-gold'
+            } ${className || ''}`}
             {...props}
           />
         </div>
