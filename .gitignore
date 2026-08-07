@@ -3,5 +3,8 @@ backend/vendor/
 backend/.env
 backend/storage/logs/*
 !backend/storage/logs/.gitignore
+backend/laravel-dev*.log
+backend/storage/app/*
+backend/storage/framework/*
 backend/bootstrap/cache/*
 !backend/bootstrap/cache/.gitignore

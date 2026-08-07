@@ -4,6 +4,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { FormInput } from '../../components/common/UI/Input/FormInput';
 import { toast } from 'react-hot-toast';
 import { motion } from 'framer-motion';
+import excellenceLogo from '../../assets/branding/excellence-logo.jpg';
 import {
   EnvelopeIcon,
   LockClosedIcon,
@@ -92,17 +93,11 @@ export const LoginPage: React.FC = () => {
             
             {/* Brand/Logo Header inside the card */}
             <div className="flex flex-col items-center gap-3 text-center border-b border-slate-100 pb-5">
-              <div className="w-14 h-14 rounded-2xl bg-[#f58926] flex items-center justify-center shadow-md shadow-[#f58926]/20 border border-white/40">
-                <span className="font-extrabold text-white text-2xl">E</span>
-              </div>
-              <div>
-                <h1 className="text-lg font-bold tracking-widest text-[#f58926] uppercase font-heading">
-                  EXCELLENCE
-                </h1>
-                <p className="text-[10px] text-slate-500 tracking-wider font-semibold uppercase mt-0.5">
-                  SHOPPING HUB
-                </p>
-              </div>
+              <img
+                src={excellenceLogo}
+                alt="Excellence Shopping Hub"
+                className="h-24 w-full max-w-[260px] object-contain mix-blend-multiply"
+              />
             </div>
 
             <div className="text-center">
