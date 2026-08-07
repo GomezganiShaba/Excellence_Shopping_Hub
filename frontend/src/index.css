@@ -2,8 +2,8 @@
 
 @theme {
   --color-excellence-dark: #0f172a;
-  --color-excellence-gold: #d97706;
-  --color-excellence-gold-hover: #b45309;
+  --color-excellence-gold: #f58926;
+  --color-excellence-gold-hover: #d97316;
   --color-excellence-navy: #1e293b;
   --color-excellence-light: #f8fafc;
   --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
@@ -16,9 +16,9 @@
   --bg: #ffffff;
   --border: #e2e8f0;
   --code-bg: #f1f5f9;
-  --accent: #d97706;
-  --accent-bg: rgba(217, 119, 6, 0.05);
-  --accent-border: rgba(217, 119, 6, 0.3);
+  --accent: #f58926;
+  --accent-bg: rgba(245, 137, 38, 0.05);
+  --accent-border: rgba(245, 137, 38, 0.3);
   --sans: 'Inter', system-ui, -apple-system, sans-serif;
   --heading: 'Outfit', system-ui, sans-serif;
   
@@ -54,11 +54,11 @@ h1, h2, h3, h4, h5, h6 {
   background: rgba(15, 23, 42, 0.05);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(201, 168, 76, 0.3);
+  background: rgba(245, 137, 38, 0.3);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(201, 168, 76, 0.5);
+  background: rgba(245, 137, 38, 0.5);
 }
 
 /* Custom Input Autofill Styles */
@@ -66,8 +66,8 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover, 
 input:-webkit-autofill:focus, 
 input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 30px #16213E inset !important;
-  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0 30px #ffffff inset !important;
+  -webkit-text-fill-color: #334155 !important;
   transition: background-color 5000s ease-in-out 0s;
 }
 
@@ -79,7 +79,7 @@ input:-webkit-autofill:active {
 }
 
 .gradient-gold-bg {
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  background: #f58926;
 }
 
 .gradient-dark-bg {
@@ -91,7 +91,7 @@ input:-webkit-autofill:active {
 }
 .hover-glow:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 20px -8px rgba(217, 119, 6, 0.25);
+  box-shadow: 0 12px 20px -8px rgba(245, 137, 38, 0.25);
 }
 
 .animate-fade-in {
@@ -128,6 +128,6 @@ input:-webkit-autofill:active {
 /* Custom Focus Ring Utility */
 .custom-focus-ring:focus {
   outline: none !important;
-  box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.5) !important;
-  border-color: #C9A84C !important;
+  box-shadow: 0 0 0 2px rgba(245, 137, 38, 0.5) !important;
+  border-color: #f58926 !important;
 }
