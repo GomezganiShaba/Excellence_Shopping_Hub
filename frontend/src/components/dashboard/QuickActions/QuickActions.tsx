@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../../hooks/useAuth';
 import { Card } from '../../common/UI/Card/Card';
 import { Button } from '../../common/UI/Button/Button';
 import {
@@ -11,6 +12,9 @@ import {
 
 export const QuickActions: React.FC = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const canReport = ['admin', 'manager'].includes(user?.role || '');
+  const canConfigure = user?.role === 'admin';
 
   return (
     <Card className="bg-white border border-slate-100 shadow-sm">
@@ -20,7 +24,7 @@ export const QuickActions: React.FC = () => {
           <p className="text-xs text-slate-400">Launch standard operational workflows immediately.</p>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-1 xl:grid-cols-1">
-          <Button
+          {canReport && <Button
             variant="brand"
             size="sm"
             icon={<PlusIcon className="w-4 h-4" />}
@@ -28,8 +32,8 @@ export const QuickActions: React.FC = () => {
             className="w-full text-xs font-bold"
           >
             Create Order
-          </Button>
-          <Button
+          </Button>}
+          {canConfigure && <Button
             variant="outline"
             size="sm"
             icon={<UserPlusIcon className="w-4 h-4 text-excellence-gold" />}
@@ -37,7 +41,7 @@ export const QuickActions: React.FC = () => {
             className="w-full text-xs hover:border-excellence-gold hover:bg-amber-50/20"
           >
             Add Client
-          </Button>
+          </Button>}
           <Button
             variant="outline"
             size="sm"

@@ -18,16 +18,17 @@ interface SidebarProps {
 }
 
 const navigation = [
-  { name: 'Dashboard', href: '/', icon: HomeIcon },
-  { name: 'Orders', href: '/orders', icon: ShoppingCartIcon },
-  { name: 'Clients', href: '/clients', icon: UsersIcon },
-  { name: 'Reports', href: '/reports', icon: ChartBarIcon },
-  { name: 'Settings', href: '/settings', icon: Cog6ToothIcon },
+  { name: 'Dashboard', href: '/', icon: HomeIcon, roles: ['admin', 'manager', 'sales', 'staff'] },
+  { name: 'Orders', href: '/orders', icon: ShoppingCartIcon, roles: ['admin', 'manager', 'sales', 'staff'] },
+  { name: 'Clients', href: '/clients', icon: UsersIcon, roles: ['admin', 'manager', 'sales', 'staff'] },
+  { name: 'Reports', href: '/reports', icon: ChartBarIcon, roles: ['admin', 'manager'] },
+  { name: 'Settings', href: '/settings', icon: Cog6ToothIcon, roles: ['admin', 'manager', 'sales', 'staff'] },
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const visibleNavigation = navigation.filter((item) => item.roles.includes(user?.role || 'staff'));
 
   const handleLogout = async () => {
     await logout();
@@ -70,7 +71,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
 
       {/* Navigation Links */}
       <nav className="flex-1 px-3 space-y-1.5 mt-8">
-        {navigation.map((item) => (
+        {visibleNavigation.map((item) => (
           <NavLink
             key={item.name}
             to={item.href}

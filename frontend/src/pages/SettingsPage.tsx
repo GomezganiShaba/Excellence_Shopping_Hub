@@ -18,7 +18,8 @@ import {
   PlusIcon,
   MagnifyingGlassIcon,
   ChevronLeftIcon,
-  ChevronRightIcon
+  ChevronRightIcon,
+  Cog6ToothIcon
 } from '@heroicons/react/24/outline';
 
 interface SystemUser {
@@ -29,6 +30,7 @@ interface SystemUser {
   phone: string | null;
   is_active: boolean;
   last_login_at: string | null;
+  permissions: string[] | null;
 }
 
 interface AuditLogEntry {
@@ -47,9 +49,19 @@ interface AuditLogEntry {
   } | null;
 }
 
+interface SystemSetting {
+  id: string;
+  group: string;
+  key: string;
+  value: string | null;
+  type: string;
+  description: string | null;
+  is_public: boolean;
+}
+
 export const SettingsPage: React.FC = () => {
   const { user, ready } = useAuth();
-  const [activeTab, setActiveTab] = useState<'profile' | 'users' | 'audit'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'users' | 'system' | 'audit'>('profile');
 
   // Profile Form States
   const [profileName, setProfileName] = useState('');
@@ -84,11 +96,14 @@ export const SettingsPage: React.FC = () => {
   const [formIsActive, setFormIsActive] = useState(true);
   const [formPassword, setFormPassword] = useState('');
   const [formConfirmPassword, setFormConfirmPassword] = useState('');
+  const [formPermissions, setFormPermissions] = useState('');
 
   // Audit Logs States
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>([]);
   const [loadingLogs, setLoadingLogs] = useState(false);
   const [expandedLogId, setExpandedLogId] = useState<string | null>(null);
+  const [systemSettings, setSystemSettings] = useState<SystemSetting[]>([]);
+  const [loadingSystemSettings, setLoadingSystemSettings] = useState(false);
 
   // Set Profile Fields once authenticated user is loaded
   useEffect(() => {
@@ -137,11 +152,34 @@ export const SettingsPage: React.FC = () => {
     }
   };
 
+  const loadSystemSettings = async () => {
+    setLoadingSystemSettings(true);
+    try {
+      const response = await settingsApi.getSystemSettings();
+      setSystemSettings(response.data.settings || []);
+    } catch {
+      toast.error('Failed to load system settings.');
+    } finally {
+      setLoadingSystemSettings(false);
+    }
+  };
+
+  const saveSystemSetting = async (setting: SystemSetting) => {
+    try {
+      await settingsApi.updateSystemSetting(setting.id, { value: setting.value });
+      toast.success(`${setting.key.replaceAll('_', ' ')} updated.`);
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || 'Failed to update system setting.');
+    }
+  };
+
   // Refresh tab data
   useEffect(() => {
     if (activeTab === 'users' && user?.role === 'admin') {
       loadUsers(1);
-    } else if (activeTab === 'audit' && (user?.role === 'admin' || user?.role === 'manager')) {
+    } else if (activeTab === 'system' && user?.role === 'admin') {
+      loadSystemSettings();
+    } else if (activeTab === 'audit' && user?.role === 'admin') {
       loadAuditLogs();
     }
   }, [activeTab, user, roleFilter, statusFilter]);
@@ -240,6 +278,7 @@ export const SettingsPage: React.FC = () => {
       role: formRole,
       phone: formPhone,
       is_active: formIsActive,
+      permissions: formPermissions.split(',').map((permission) => permission.trim()).filter(Boolean),
     };
 
     if (formPassword) {
@@ -270,6 +309,7 @@ export const SettingsPage: React.FC = () => {
     setFormIsActive(targetUser.is_active);
     setFormPassword('');
     setFormConfirmPassword('');
+    setFormPermissions(targetUser.permissions?.join(', ') || '');
     setShowUserModal(true);
   };
 
@@ -282,6 +322,7 @@ export const SettingsPage: React.FC = () => {
     setFormIsActive(true);
     setFormPassword('');
     setFormConfirmPassword('');
+    setFormPermissions('');
     setShowUserModal(true);
   };
 
@@ -316,7 +357,6 @@ export const SettingsPage: React.FC = () => {
   }
 
   const isAdmin = user.role === 'admin';
-  const isManager = user.role === 'manager';
 
   return (
     <DashboardLayout title="Settings">
@@ -350,7 +390,19 @@ export const SettingsPage: React.FC = () => {
             </button>
           )}
 
-          {(isAdmin || isManager) && (
+          {isAdmin && (
+            <button
+              onClick={() => setActiveTab('system')}
+              className={`flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 ${
+                activeTab === 'system' ? 'bg-excellence-gold text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              <Cog6ToothIcon className="w-5 h-5" />
+              System Settings
+            </button>
+          )}
+
+          {isAdmin && (
             <button
               onClick={() => setActiveTab('audit')}
               className={`flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 ${
@@ -618,8 +670,29 @@ export const SettingsPage: React.FC = () => {
           </div>
         )}
 
+        {activeTab === 'system' && isAdmin && (
+          <div className="bg-white p-6 border border-slate-100 rounded-xl shadow-sm space-y-5">
+            <div>
+              <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2"><Cog6ToothIcon className="w-5 h-5 text-excellence-gold" /> System Configuration</h3>
+              <p className="text-xs text-slate-400 mt-1">Update organisation-wide settings. Changes are recorded in the audit trail.</p>
+            </div>
+            {loadingSystemSettings ? <div className="flex justify-center py-10"><LoadingSpinner size="md" /></div> : (
+              <div className="space-y-4">
+                {systemSettings.map((setting, index) => (
+                  <div key={setting.id} className="grid grid-cols-1 md:grid-cols-[1fr_2fr_auto] items-end gap-3 border-b border-slate-100 pb-4 last:border-0">
+                    <div><p className="text-sm font-semibold text-slate-700">{setting.key.replaceAll('_', ' ')}</p><p className="text-xs text-slate-400">{setting.description || setting.group}</p></div>
+                    <input value={setting.value || ''} onChange={(event) => setSystemSettings((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, value: event.target.value } : item))} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-excellence-gold/50" />
+                    <GradientButton type="button" onClick={() => saveSystemSetting(setting)}>Save</GradientButton>
+                  </div>
+                ))}
+                {!systemSettings.length && <p className="py-6 text-center text-sm text-slate-400">No system settings are configured.</p>}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Tab Contents: System Audit Logs */}
-        {activeTab === 'audit' && (isAdmin || isManager) && (
+        {activeTab === 'audit' && isAdmin && (
           <div className="bg-white p-6 border border-slate-100 rounded-xl shadow-sm space-y-6">
             <div>
               <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
@@ -758,6 +831,7 @@ export const SettingsPage: React.FC = () => {
                   >
                     <option value="staff">Staff</option>
                     <option value="manager">Manager</option>
+                    <option value="sales">Sales</option>
                     <option value="admin">Admin</option>
                   </select>
                 </div>
@@ -774,6 +848,14 @@ export const SettingsPage: React.FC = () => {
                   </select>
                 </div>
               </div>
+
+              <FormInput
+                label="Permissions"
+                value={formPermissions}
+                onChange={(e) => setFormPermissions(e.target.value)}
+                placeholder="orders.view, reports.export"
+                helperText="Optional comma-separated permissions. Administrators retain full access."
+              />
 
               <FormInput
                 label={editingUser ? 'Change Password' : 'Password'}

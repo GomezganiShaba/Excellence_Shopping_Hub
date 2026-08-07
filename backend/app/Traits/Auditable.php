@@ -43,8 +43,24 @@ trait Auditable
             'event' => $event,
             'ip_address' => Request::ip(),
             'user_agent' => Request::userAgent(),
-            'old_values' => $old,
-            'new_values' => $new,
+            'old_values' => static::redactSensitiveValues($old),
+            'new_values' => static::redactSensitiveValues($new),
         ]);
+    }
+
+    /** Avoid exposing credentials in audit-log responses. */
+    protected static function redactSensitiveValues(?array $values): ?array
+    {
+        if ($values === null) {
+            return null;
+        }
+
+        foreach (['password', 'remember_token'] as $key) {
+            if (array_key_exists($key, $values)) {
+                $values[$key] = '[REDACTED]';
+            }
+        }
+
+        return $values;
     }
 }

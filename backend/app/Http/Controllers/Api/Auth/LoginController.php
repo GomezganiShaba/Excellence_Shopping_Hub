@@ -47,13 +47,7 @@ class LoginController extends Controller
             return response()->json(['message' => 'This account has been deactivated. Please contact support.'], 403);
         }
 
-        // 3. Verify user role is 'admin' (only admins can access)
-        if ($user->role !== 'admin') {
-            RateLimiter::hit($throttleKey, 900);
-            return response()->json(['message' => 'Access denied. Administrator privileges required.'], 403);
-        }
-
-        // 4. Verify password
+        // 3. Verify password. Role-based access is enforced per module after sign-in.
         $wasSuccessful = Hash::check($credentials['password'], $user->password);
 
         LoginHistory::create([

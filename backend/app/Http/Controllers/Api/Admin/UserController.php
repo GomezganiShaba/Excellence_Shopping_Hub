@@ -56,8 +56,10 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', $passwordRules],
-            'role' => ['required', Rule::in(['admin', 'manager', 'staff'])],
+            'role' => ['required', Rule::in(['admin', 'manager', 'sales', 'staff'])],
             'phone' => ['nullable', 'string', 'max:50'],
+            'permissions' => ['nullable', 'array'],
+            'permissions.*' => ['string', 'max:100'],
             'is_active' => ['sometimes', 'boolean'],
         ]);
 
@@ -101,8 +103,10 @@ class UserController extends Controller
             'name' => ['sometimes', 'required', 'string', 'max:255'],
             'email' => ['sometimes', 'required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', $passwordRules],
-            'role' => ['sometimes', 'required', Rule::in(['admin', 'manager', 'staff'])],
+            'role' => ['sometimes', 'required', Rule::in(['admin', 'manager', 'sales', 'staff'])],
             'phone' => ['nullable', 'string', 'max:50'],
+            'permissions' => ['nullable', 'array'],
+            'permissions.*' => ['string', 'max:100'],
             'is_active' => ['sometimes', 'required', 'boolean'],
         ]);
 

@@ -34,8 +34,8 @@ export function SignInForm({ onSubmit, submitting = false }: SignInFormProps) {
   }
 
   function useDemoAccount() {
-    setEmail('admin@excellence.com')
-    setPassword('password123')
+    setEmail('admin@excellencehub.com')
+    setPassword('Admin@123456')
     setErrors({})
   }
 

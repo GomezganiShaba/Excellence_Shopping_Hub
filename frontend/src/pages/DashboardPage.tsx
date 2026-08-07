@@ -12,6 +12,7 @@ import { Loading } from '../components/common/UI/Loading/Loading';
 import { Badge } from '../components/common/UI/Badge/Badge';
 import { Card } from '../components/common/UI/Card/Card';
 import type { DashboardData, LoginAttempt } from '../types/dashboard.types';
+import { useAuth } from '../hooks/useAuth';
 
 function LoginActivityPanel({ attempts }: { attempts: LoginAttempt[] }) {
   if (!attempts.length) {
@@ -53,6 +54,8 @@ function LoginActivityPanel({ attempts }: { attempts: LoginAttempt[] }) {
 }
 
 function DashboardContent({ data }: { data: DashboardData }) {
+  const { user } = useAuth();
+  const isOperationsLead = ['admin', 'manager'].includes(user?.role || '');
   return (
     <DashboardLayout title="Dashboard">
       <div className="space-y-8 animate-fade-in">
@@ -61,7 +64,7 @@ function DashboardContent({ data }: { data: DashboardData }) {
           <div className="z-10 space-y-1">
             <h1 className="text-2xl font-extrabold tracking-tight">Welcome to Excellence Hub</h1>
             <p className="text-xs text-slate-400 max-w-md leading-relaxed">
-              Monitor sales statistics, manage client records, configure settings, and handle product shipments efficiently.
+              {user?.role === 'sales' ? 'Create orders, nurture client relationships, and keep every opportunity moving.' : user?.role === 'staff' ? 'Process orders, update fulfilment status, and keep quality and shipping records accurate.' : 'Monitor performance, approve operational work, and keep every customer delivery on track.'}
             </p>
           </div>
           <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-y-8 translate-x-8">
@@ -109,13 +112,13 @@ function DashboardContent({ data }: { data: DashboardData }) {
         </div>
 
         {/* Recent Login Attempts */}
-        <Card className="bg-white border border-slate-100 shadow-sm p-6 space-y-4">
+        {isOperationsLead && <Card className="bg-white border border-slate-100 shadow-sm p-6 space-y-4">
           <div>
             <h3 className="text-base font-bold text-slate-800">Recent Login Activity</h3>
             <p className="text-xs text-slate-400">Review recent account authentication logs for security auditing.</p>
           </div>
           <LoginActivityPanel attempts={data.recentLoginAttempts} />
-        </Card>
+        </Card>}
       </div>
     </DashboardLayout>
   );

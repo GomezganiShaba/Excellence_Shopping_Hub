@@ -21,4 +21,9 @@ export const settingsApi = {
     apiClient.put(`/admin/users/${id}`, data),
   deleteUser: (id: string) => 
     apiClient.delete(`/admin/users/${id}`),
+
+  // System configuration (administrator only)
+  getSystemSettings: () => apiClient.get('/admin/system-settings'),
+  updateSystemSetting: (id: string, data: Record<string, any>) =>
+    apiClient.put(`/admin/system-settings/${id}`, data),
 };
