@@ -11,7 +11,18 @@ class ClientController extends Controller
 {
     public function index(Request $request)
     {
+        $user = $request->user();
         $query = Client::query()->orderByDesc('created_at');
+
+        if ($user && $user->role === 'sales') {
+            $query->where(function ($q) use ($user) {
+                $q->where('created_by', $user->id);
+                if (\Schema::hasColumn('clients', 'sales_person_id')) {
+                    $q->orWhere('sales_person_id', $user->id);
+                }
+            });
+        }
+
         if ($search = $request->string('search')->trim()->value()) $query->where(fn ($q) => $q->where('company_name', 'ilike', "%{$search}%")->orWhere('contact_person', 'ilike', "%{$search}%")->orWhere('email', 'ilike', "%{$search}%"));
         if ($request->filled('status')) $query->where('status', $request->input('status'));
         return response()->json($query->paginate($request->integer('per_page', 15)));

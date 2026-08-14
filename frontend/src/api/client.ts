@@ -45,3 +45,37 @@ apiClient.interceptors.response.use(
     return Promise.reject(error)
   }
 )
+
+export const adminApi = {
+  getUsers: () => apiClient.get('/admin/users'),
+  createUser: (data: any) => apiClient.post('/admin/users', data),
+  updateUser: (id: string, data: any) => apiClient.put(`/admin/users/${id}`, data),
+  deleteUser: (id: string) => apiClient.delete(`/admin/users/${id}`),
+  getAuditLogs: () => apiClient.get('/settings/audit-logs'),
+  getSystemHealth: () => apiClient.get('/admin/system-health'),
+  updateSettings: (data: any) => apiClient.put('/admin/system-settings', data),
+}
+
+export const managerApi = {
+  approveOrder: (id: string) => apiClient.post(`/shipments/${id}/approve`),
+  getOperationalReports: () => apiClient.get('/reports'),
+  getTeamPerformance: () => apiClient.get('/admin/system-health'),
+}
+
+export const salesApi = {
+  createOrder: (data: any) => apiClient.post('/orders', data),
+  updateOrder: (id: string, data: any) => apiClient.put(`/orders/${id}`, data),
+  createClient: (data: any) => apiClient.post('/clients', data),
+  updateClient: (id: string, data: any) => apiClient.put(`/clients/${id}`, data),
+  getProducts: () => apiClient.get('/products'),
+}
+
+export const staffApi = {
+  getOrders: () => apiClient.get('/orders'),
+  getOrder: (id: string) => apiClient.get(`/orders/${id}`),
+  getClients: () => apiClient.get('/clients'),
+  getClient: (id: string) => apiClient.get(`/clients/${id}`),
+  getInvoices: () => apiClient.get('/invoices'),
+  uploadDocument: (data: FormData) => apiClient.post('/files/qc-photo', data),
+}
+

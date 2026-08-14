@@ -9,7 +9,32 @@ use Illuminate\Support\Str;
 
 class OrderController extends Controller
 {
-    public function index(Request $request) { $query = Order::with('client')->latest('order_date'); if ($request->filled('status')) $query->where('status', $request->input('status')); if ($request->filled('client_id')) $query->where('client_id', $request->input('client_id')); if ($search = $request->string('search')->trim()->value()) $query->where(fn ($q) => $q->where('order_number', 'ilike', "%{$search}%")->orWhere('tracking_number', 'ilike', "%{$search}%")); return response()->json($query->paginate($request->integer('per_page', 15))); }
+    public function index(Request $request) {
+        $user = $request->user();
+        $query = Order::with('client')->latest('order_date');
+
+        if ($user && $user->role === 'sales') {
+            $query->where(function ($q) use ($user) {
+                $q->where('created_by', $user->id);
+                if (\Schema::hasColumn('orders', 'sales_person_id')) {
+                    $q->orWhere('sales_person_id', $user->id);
+                }
+            });
+        } elseif ($user && $user->role === 'staff') {
+            $query->where(function ($q) use ($user) {
+                $q->where('created_by', $user->id);
+                if (\Schema::hasColumn('orders', 'assigned_staff_id')) {
+                    $q->orWhere('assigned_staff_id', $user->id);
+                }
+            });
+        }
+
+        if ($request->filled('status')) $query->where('status', $request->input('status'));
+        if ($request->filled('client_id')) $query->where('client_id', $request->input('client_id'));
+        if ($search = $request->string('search')->trim()->value()) $query->where(fn ($q) => $q->where('order_number', 'ilike', "%{$search}%")->orWhere('tracking_number', 'ilike', "%{$search}%"));
+        return response()->json($query->paginate($request->integer('per_page', 15)));
+    }
+
     public function store(Request $request) { $data = $this->validated($request); $data['order_number'] ??= 'ORD-'.now()->format('Ymd').'-'.Str::upper(Str::random(6)); $data['created_by'] = $request->user()->id; $data['updated_by'] = $request->user()->id; $this->calculateTotal($data); return response()->json(['data' => Order::create($data)->load('client')], 201); }
     public function show(Order $order) { return response()->json(['data' => $order->load(['client', 'items', 'qualityControls'])]); }
     public function update(Request $request, Order $order) { $data = $this->validated($request, true); $data['updated_by'] = $request->user()->id; $this->calculateTotal($data, $order); $order->update($data); return response()->json(['data' => $order->fresh()->load('client')]); }

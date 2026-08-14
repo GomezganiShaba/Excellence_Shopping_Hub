@@ -314,11 +314,13 @@ function DashboardContent({ data }: { data: DashboardData }) {
           <PerformanceMetricsCards />
         </div>
 
-        {/* System Health & User Directory Analytics Row */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
-          <SystemHealthMonitor />
-          <UserActivitySummary />
-        </div>
+        {/* System Health & User Directory Analytics Row (Admin & Manager) */}
+        {(isAdmin || isManager) && (
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
+            <SystemHealthMonitor />
+            <UserActivitySummary />
+          </div>
+        )}
 
         {/* Charts Row (Admin, Manager, Sales) */}
         {!isStaff && (

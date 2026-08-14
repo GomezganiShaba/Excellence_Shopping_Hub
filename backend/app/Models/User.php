@@ -69,4 +69,24 @@ class User extends Authenticatable
     {
         return $this->hasMany(LoginHistory::class);
     }
+
+    public function hasRole(string $role): bool
+    {
+        return $this->role === $role;
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        $permissions = [
+            'admin' => ['*'],
+            'manager' => ['view_orders', 'update_orders', 'view_clients', 'view_reports', 'manage_team', 'view_invoices', 'view_products'],
+            'sales' => ['create_orders', 'edit_orders', 'create_clients', 'edit_clients', 'view_products', 'view_orders', 'view_clients', 'view_invoices'],
+            'staff' => ['view_orders', 'view_clients', 'view_invoices', 'upload_documents'],
+        ];
+
+        $userPermissions = $permissions[$this->role] ?? [];
+
+        return in_array('*', $userPermissions, true) || in_array($permission, $userPermissions, true) || $this->role === 'admin';
+    }
 }
+
