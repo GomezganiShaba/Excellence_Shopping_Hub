@@ -13,6 +13,7 @@ import { LoginPage } from '../pages/Auth/LoginPage'
 import { AuthPage } from '../pages/AuthPage'
 import { PrivateRoute } from './PrivateRoute'
 import { PublicRoute } from './PublicRoute'
+
 export function AppRoutes() {
   return (
     <Routes>
@@ -30,7 +31,13 @@ export function AppRoutes() {
         <Route path="/clients" element={<ClientsPage />} />
         <Route path="/clients/:id" element={<ClientDetailsPage />} />
         <Route path="/reports" element={<ReportsPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/settings" element={<SettingsPage defaultTab="profile" />} />
+        <Route path="/users" element={<SettingsPage defaultTab="users" />} />
+        <Route path="/system-config" element={<SettingsPage defaultTab="config" />} />
+        <Route path="/oversight" element={<SettingsPage defaultTab="oversight" />} />
+        <Route path="/security" element={<SettingsPage defaultTab="security" />} />
+        <Route path="/system-health" element={<SettingsPage defaultTab="maintenance" />} />
+        <Route path="/audit-logs" element={<SettingsPage defaultTab="audit" />} />
       </Route>
 
       <Route path="*" element={<AuthPage />} />

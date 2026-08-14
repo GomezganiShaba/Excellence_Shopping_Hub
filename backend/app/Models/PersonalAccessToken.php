@@ -10,6 +10,13 @@ class PersonalAccessToken extends SanctumPersonalAccessToken
     protected $keyType = 'string';
     public $incrementing = false;
 
+    protected static function booted(): void
+    {
+        static::creating(function (self $token): void {
+            $token->id ??= (string) Str::uuid();
+        });
+    }
+
     /**
      * The project stores token IDs as UUIDs. Treat malformed legacy tokens as
      * unauthenticated instead of letting PostgreSQL raise a UUID cast error.

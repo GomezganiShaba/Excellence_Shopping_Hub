@@ -1,48 +1,57 @@
-import React from 'react';
-import { Card } from '../../common/UI/Card/Card';
-import { formatCurrency } from '../../../utils/formatters/currencyFormatter';
-import { ChartBarIcon } from '@heroicons/react/24/outline';
+import React from 'react'
+import { Card } from '../../common/UI/Card/Card'
+import { ChartBarIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline'
+import { Sparkline } from '../../common/UI/Sparkline'
+import type { CurrencyCode } from '../../../types/dashboard.types'
+import { formatCurrency } from '../../../utils/currency'
 
 interface ProfitCardProps {
-  margin: number;
-  revenue: number;
-  cost: number;
+  margin: number
+  revenue: number
+  cost: number
+  currency?: CurrencyCode
+  sparklineData?: number[]
 }
 
-export const ProfitCard: React.FC<ProfitCardProps> = ({ margin, revenue, cost }) => {
-  const netProfit = revenue - cost;
+export const ProfitCard: React.FC<ProfitCardProps> = ({
+  margin,
+  revenue,
+  cost,
+  currency = 'USD',
+  sparklineData = [12.1, 12.5, 13.0, 12.8, 13.5, 14.0, 13.8, 14.1, 14.5, 14.2, 14.19],
+}) => {
+  const netProfit = Math.max(0, revenue - cost)
 
   return (
-    <Card hoverable className="hover-glow bg-white border border-slate-100 shadow-sm">
-      <div className="flex items-start justify-between">
-        <div className="flex-1 space-y-3">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Net Profit</p>
-            <p className="text-3xl font-extrabold mt-1 text-slate-800">
-              {formatCurrency(netProfit)}
-            </p>
+    <Card className="bg-white border border-slate-100 shadow-sm p-6 space-y-3 relative overflow-hidden group hover:shadow-md transition-shadow">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+            <ChartBarIcon className="w-5 h-5" />
           </div>
-          <div className="space-y-1.5 mt-2">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
-              <span>Profit Margin</span>
-              <span className="font-bold text-slate-700">{margin}%</span>
-            </div>
-            <div className="w-full bg-slate-100 rounded-full h-1.5">
-              <div
-                className="bg-emerald-500 h-1.5 rounded-full"
-                style={{ width: `${Math.min(Math.max(margin, 0), 100)}%` }}
-              />
-            </div>
-            <div className="flex items-center justify-between text-xs font-medium text-slate-400 pt-1">
-              <span>Expenses</span>
-              <span>{formatCurrency(cost)}</span>
-            </div>
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Profit Metrics</span>
+        </div>
+        <span className="inline-flex items-center text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+          <ArrowUpRightIcon className="w-3 h-3 mr-0.5" />
+          {margin}% Margin
+        </span>
+      </div>
+
+      <div className="flex items-end justify-between pt-1">
+        <div>
+          <div className="text-2xl font-extrabold text-slate-900 tracking-tight">
+            {formatCurrency(netProfit, currency)}
+          </div>
+          <div className="text-[11px] text-slate-400 font-medium mt-1">
+            Net Operational Profit Margin
           </div>
         </div>
-        <div className="p-3 bg-emerald-50 rounded-2xl border border-emerald-100/30">
-          <ChartBarIcon className="w-6 h-6 text-emerald-600" />
+
+        {/* Sparkline Mini Chart */}
+        <div className="hidden sm:block">
+          <Sparkline data={sparklineData} color="#10B981" width={100} height={32} />
         </div>
       </div>
     </Card>
-  );
-};
+  )
+}

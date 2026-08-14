@@ -10,6 +10,7 @@ import {
   LockClosedIcon,
   EyeIcon,
   EyeSlashIcon,
+  UserGroupIcon
 } from '@heroicons/react/24/outline';
 
 export const LoginPage: React.FC = () => {
@@ -31,6 +32,11 @@ export const LoginPage: React.FC = () => {
       setRememberMe(true);
     }
   }, []);
+
+  const handleQuickLogin = (roleEmail: string, rolePw: string) => {
+    setEmail(roleEmail);
+    setPassword(rolePw);
+  };
 
   const validate = () => {
     const newErrors: { email?: string; password?: string } = {};
@@ -76,13 +82,13 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-[#FAF9F6] via-[#F4F3EF] to-[#EAE6DF] font-sans antialiased text-slate-800 relative overflow-hidden px-4 py-12">
-      {/* Subtle Warm Background Glow Elements */}
+      {/* Background Glow */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#f58926]/5 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none animate-pulse-glow" style={{ animationDelay: '-4s' }} />
 
       <div className="w-full max-w-md flex flex-col items-center relative z-10">
         
-        {/* Central Card with Soft Light Theme Glassmorphism */}
+        {/* Central Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -91,12 +97,12 @@ export const LoginPage: React.FC = () => {
         >
           <div className="p-8 sm:p-10 bg-white/80 border border-white/50 backdrop-blur-md rounded-2xl shadow-xl flex flex-col gap-6">
             
-            {/* Brand/Logo Header inside the card */}
-            <div className="flex flex-col items-center gap-3 text-center border-b border-slate-100 pb-5">
+            {/* Brand Header */}
+            <div className="flex flex-col items-center gap-3 text-center border-b border-slate-100 pb-4">
               <img
                 src={excellenceLogo}
                 alt="Excellence Shopping Hub"
-                className="h-24 w-full max-w-[260px] object-contain mix-blend-multiply"
+                className="h-20 w-full max-w-[240px] object-contain mix-blend-multiply"
               />
             </div>
 
@@ -104,12 +110,53 @@ export const LoginPage: React.FC = () => {
               <h2 className="text-2xl font-extrabold text-slate-800 tracking-tight font-heading">
                 Welcome Back
               </h2>
-              <p className="text-sm text-slate-500 mt-2">
-                Access your internal management and operations console.
+              <p className="text-sm text-slate-500 mt-1">
+                Sign in to your role-based operations workspace.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Quick Role Selectors */}
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2">
+              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider text-center flex items-center justify-center gap-1">
+                <UserGroupIcon className="w-3.5 h-3.5 text-excellence-gold" /> Demo Role Credentials
+              </p>
+              <div className="grid grid-cols-2 gap-1.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => handleQuickLogin('admin@excellencehub.com', 'Admin@123456')}
+                  className="bg-white hover:bg-slate-100 border border-slate-200 p-2 rounded-lg text-slate-700 font-semibold text-left transition-colors"
+                >
+                  👑 Admin
+                  <span className="block text-[10px] text-slate-400 font-normal truncate">admin@excellencehub.com</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickLogin('manager@excellencehub.com', 'Manager@123456')}
+                  className="bg-white hover:bg-slate-100 border border-slate-200 p-2 rounded-lg text-slate-700 font-semibold text-left transition-colors"
+                >
+                  📊 Manager
+                  <span className="block text-[10px] text-slate-400 font-normal truncate">manager@excellencehub.com</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickLogin('sales@excellencehub.com', 'Sales@123456')}
+                  className="bg-white hover:bg-slate-100 border border-slate-200 p-2 rounded-lg text-slate-700 font-semibold text-left transition-colors"
+                >
+                  💼 Sales
+                  <span className="block text-[10px] text-slate-400 font-normal truncate">sales@excellencehub.com</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickLogin('staff@excellencehub.com', 'Staff@123456')}
+                  className="bg-white hover:bg-slate-100 border border-slate-200 p-2 rounded-lg text-slate-700 font-semibold text-left transition-colors"
+                >
+                  📋 Staff
+                  <span className="block text-[10px] text-slate-400 font-normal truncate">staff@excellencehub.com</span>
+                </button>
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
               <FormInput
                 label="Email Address"
                 type="email"
@@ -190,7 +237,7 @@ export const LoginPage: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Footer Links */}
+        {/* Footer */}
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

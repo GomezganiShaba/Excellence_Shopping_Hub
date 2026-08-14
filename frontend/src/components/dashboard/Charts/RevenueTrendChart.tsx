@@ -1,4 +1,4 @@
-import { Line } from 'react-chartjs-2';
+import React, { useState } from 'react'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -7,9 +7,12 @@ import {
   LineElement,
   Title,
   Tooltip,
-  Legend,
   Filler,
-} from 'chart.js';
+  Legend,
+} from 'chart.js'
+import { Line } from 'react-chartjs-2'
+import type { RevenueTrendPoint, CurrencyCode } from '../../../types/dashboard.types'
+import { formatCurrency } from '../../../utils/currency'
 
 ChartJS.register(
   CategoryScale,
@@ -18,38 +21,53 @@ ChartJS.register(
   LineElement,
   Title,
   Tooltip,
-  Legend,
-  Filler
-);
+  Filler,
+  Legend
+)
 
 interface RevenueTrendChartProps {
-  data: Array<{ date: string; value: number }>;
+  data: RevenueTrendPoint[]
+  currency?: CurrencyCode
 }
 
-export function RevenueTrendChart({ data }: RevenueTrendChartProps) {
+export const RevenueTrendChart: React.FC<RevenueTrendChartProps> = ({
+  data,
+  currency = 'USD',
+}) => {
+  const [timeframe, setTimeframe] = useState<'daily' | 'weekly' | 'monthly'>('daily')
+
   if (!data || data.length === 0) {
-    return <p className="text-sm text-slate-400 py-6 text-center">No revenue trend data available.</p>;
+    return <p className="text-xs text-slate-400 text-center py-10">No revenue trend data available.</p>
   }
 
+  const labels = data.map((d) => d.date)
+  const rawValues = data.map((d) => d.value)
+
   const chartData = {
-    labels: data.map((item) => item.date),
+    labels,
     datasets: [
       {
-        label: 'Revenue ($)',
-        data: data.map((item) => item.value),
+        label: 'Revenue',
+        data: rawValues,
         fill: true,
-        borderColor: '#d97706',
-        backgroundColor: 'rgba(217, 119, 6, 0.08)',
-        borderWidth: 2.5,
+        borderColor: '#f58926',
+        backgroundColor: (context: any) => {
+          const ctx = context.chart.ctx
+          const gradient = ctx.createLinearGradient(0, 0, 0, 240)
+          gradient.addColorStop(0, 'rgba(245, 137, 38, 0.35)')
+          gradient.addColorStop(1, 'rgba(245, 137, 38, 0.0)')
+          return gradient
+        },
+        borderWidth: 3,
         tension: 0.35,
-        pointBackgroundColor: '#d97706',
-        pointBorderColor: '#ffffff',
-        pointBorderWidth: 1.5,
+        pointBackgroundColor: '#f58926',
+        pointBorderColor: '#FFFFFF',
+        pointBorderWidth: 2,
         pointRadius: 4,
-        pointHoverRadius: 6,
+        pointHoverRadius: 7,
       },
     ],
-  };
+  }
 
   const options = {
     responsive: true,
@@ -59,14 +77,9 @@ export function RevenueTrendChart({ data }: RevenueTrendChartProps) {
         display: false,
       },
       tooltip: {
-        backgroundColor: '#0f172a',
-        padding: 12,
-        titleColor: '#ffffff',
-        titleFont: { family: 'Inter', weight: 'bold' as const, size: 12 },
-        bodyColor: '#e2e8f0',
-        bodyFont: { family: 'Inter', size: 12 },
-        cornerRadius: 8,
-        displayColors: false,
+        callbacks: {
+          label: (context: any) => ` Revenue: ${formatCurrency(context.raw || 0, currency)}`,
+        },
       },
     },
     scales: {
@@ -75,26 +88,52 @@ export function RevenueTrendChart({ data }: RevenueTrendChartProps) {
           display: false,
         },
         ticks: {
-          color: '#94a3b8',
-          font: { family: 'Inter', size: 10 },
+          font: {
+            size: 10,
+          },
+          color: '#94A3B8',
         },
       },
       y: {
         grid: {
-          color: '#f1f5f9',
+          color: '#F1F5F9',
         },
         ticks: {
-          color: '#94a3b8',
-          font: { family: 'Inter', size: 10 },
-          callback: (value: any) => `$${value}`,
+          font: {
+            size: 10,
+          },
+          color: '#94A3B8',
+          callback: (value: any) => formatCurrency(Number(value), currency),
         },
       },
     },
-  };
+  }
 
   return (
-    <div className="h-64 w-full">
-      <Line data={chartData} options={options} />
+    <div className="space-y-3">
+      {/* Header View Filter */}
+      <div className="flex items-center justify-between">
+        <span className="text-xs text-slate-400 font-medium">Daily Monthly Performance Overview</span>
+        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+          {(['daily', 'weekly', 'monthly'] as const).map((mode) => (
+            <button
+              key={mode}
+              onClick={() => setTimeframe(mode)}
+              className={`px-2.5 py-1 text-[11px] font-bold rounded-lg uppercase tracking-wider transition-all ${
+                timeframe === mode
+                  ? 'bg-white text-[#f58926] shadow-sm'
+                  : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              {mode}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="h-64">
+        <Line data={chartData} options={options} />
+      </div>
     </div>
-  );
+  )
 }

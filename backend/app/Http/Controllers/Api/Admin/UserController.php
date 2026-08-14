@@ -158,4 +158,60 @@ class UserController extends Controller
 
         return response()->noContent();
     }
+
+    /**
+     * Force password reset for a user.
+     */
+    public function resetPassword(Request $request, User $user)
+    {
+        $passwordRules = Password::min(8)
+            ->letters()
+            ->mixedCase()
+            ->numbers()
+            ->symbols();
+
+        $data = $request->validate([
+            'password' => ['required', $passwordRules],
+        ]);
+
+        $user->update([
+            'password' => Hash::make($data['password']),
+        ]);
+
+        return response()->json(['message' => "Password for user {$user->email} reset successfully."]);
+    }
+
+    /**
+     * Export users list to CSV.
+     */
+    public function export(Request $request)
+    {
+        $users = User::orderBy('name')->get();
+
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="users_export_' . date('Y_m_d_His') . '.csv"',
+        ];
+
+        $callback = function () use ($users) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, ['ID', 'Name', 'Email', 'Role', 'Phone', 'Active', 'Last Login At']);
+
+            foreach ($users as $u) {
+                fputcsv($file, [
+                    $u->id,
+                    $u->name,
+                    $u->email,
+                    $u->role,
+                    $u->phone,
+                    $u->is_active ? 'Yes' : 'No',
+                    $u->last_login_at ? $u->last_login_at->toIso8601String() : '',
+                ]);
+            }
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
 }
+

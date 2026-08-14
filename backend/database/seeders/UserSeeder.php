@@ -14,35 +14,57 @@ class UserSeeder extends Seeder
             [
                 'name' => 'System Administrator',
                 'email' => 'admin@excellencehub.com',
-                'password' => Hash::make('admin123456'),
-                'role' => 'admin',
-                'is_active' => true,
-            ],
-            [
-                'name' => 'Demo User',
-                'email' => 'demo@excellencehub.com',
-                'password' => Hash::make('demo123456'),
-                'role' => 'staff',
-                'is_active' => true,
-            ],
-            [
-                'name' => 'Legacy Admin User',
-                'email' => 'admin@excellence.com',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make('Admin@123456'),
                 'role' => 'admin',
                 'is_active' => true,
             ],
             [
                 'name' => 'Operations Manager',
-                'email' => 'ops@excellence.com',
-                'password' => Hash::make('password123'),
+                'email' => 'manager@excellencehub.com',
+                'password' => Hash::make('Manager@123456'),
                 'role' => 'manager',
                 'is_active' => true,
             ],
             [
-                'name' => 'Sales Staff',
+                'name' => 'Sales Personnel',
+                'email' => 'sales@excellencehub.com',
+                'password' => Hash::make('Sales@123456'),
+                'role' => 'sales',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Administrative Staff',
+                'email' => 'staff@excellencehub.com',
+                'password' => Hash::make('Staff@123456'),
+                'role' => 'staff',
+                'is_active' => true,
+            ],
+            // Alternative alias accounts for flexibility
+            [
+                'name' => 'Legacy Admin User',
+                'email' => 'admin@excellence.com',
+                'password' => Hash::make('Admin@123456'),
+                'role' => 'admin',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Operations Lead',
+                'email' => 'ops@excellencehub.com',
+                'password' => Hash::make('Ops@123456'),
+                'role' => 'manager',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Sales Lead',
                 'email' => 'sales@excellence.com',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make('Sales@123456'),
+                'role' => 'sales',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Support Staff',
+                'email' => 'staff@excellence.com',
+                'password' => Hash::make('Staff@123456'),
                 'role' => 'staff',
                 'is_active' => true,
             ],
@@ -52,18 +74,6 @@ class UserSeeder extends Seeder
             User::updateOrCreate(
                 ['email' => $user['email']],
                 $user
-            );
-        }
-
-        for ($i = 0; $i < 10; $i++) {
-            User::updateOrCreate(
-                ['email' => 'seed-user-'.$i.'@excellence.com'],
-                [
-                    'name' => 'Seed User '.$i,
-                    'password' => Hash::make('password123'),
-                    'role' => $i % 2 === 0 ? 'manager' : 'staff',
-                    'is_active' => true,
-                ]
             );
         }
     }

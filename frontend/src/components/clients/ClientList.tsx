@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useClients } from '../../hooks/useClients';
 import { clientApi } from '../../api/clients/clientApi';
+import { useAuth } from '../../hooks/useAuth';
 import { Table, Thead, Tbody, Tr, Th, Td } from '../common/UI/Table/Table';
 import { Badge } from '../common/UI/Badge/Badge';
 import { Button } from '../common/UI/Button/Button';
@@ -29,8 +30,15 @@ interface Client {
 }
 
 export function ClientList() {
+  const { user } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+
+  const role = user?.role || 'staff';
+  const canCreate = ['admin', 'manager', 'sales'].includes(role);
+  const canEdit = ['admin', 'manager', 'sales'].includes(role);
+  const canDelete = ['admin', 'manager'].includes(role);
+  const isReadOnly = role === 'staff';
 
   // Filter states
   const [search, setSearch] = useState('');
@@ -78,7 +86,6 @@ export function ClientList() {
 
   const handleOpenAddModal = () => {
     resetForm();
-    // Generate a quick random code
     setCode('CLI-' + Math.floor(100 + Math.random() * 900));
     setModalOpen(true);
   };
@@ -153,15 +160,19 @@ export function ClientList() {
         {/* Upper Header Control Row */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <p className="text-xs text-slate-400">View, search, and manage all registered clients.</p>
+            <p className="text-xs text-slate-400">
+              {isReadOnly ? 'Read-only client registry view for Administrative Staff.' : 'View, search, and manage all registered clients.'}
+            </p>
           </div>
-          <Button
-            variant="brand"
-            icon={<PlusIcon className="w-5 h-5" />}
-            onClick={handleOpenAddModal}
-          >
-            Add New Client
-          </Button>
+          {canCreate && (
+            <Button
+              variant="brand"
+              icon={<PlusIcon className="w-5 h-5" />}
+              onClick={handleOpenAddModal}
+            >
+              Add New Client
+            </Button>
+          )}
         </div>
 
         {/* Filter Controls Bar */}
@@ -255,24 +266,28 @@ export function ClientList() {
                       >
                         View
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        icon={<PencilIcon className="w-4 h-4 text-excellence-gold" />}
-                        onClick={() => handleOpenEditModal(client)}
-                        title="Edit Client"
-                      >
-                        Edit
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        icon={<TrashIcon className="w-4 h-4 text-red-600" />}
-                        onClick={() => handleDeleteClient(client.id)}
-                        title="Delete Client"
-                      >
-                        Delete
-                      </Button>
+                      {canEdit && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          icon={<PencilIcon className="w-4 h-4 text-excellence-gold" />}
+                          onClick={() => handleOpenEditModal(client)}
+                          title="Edit Client"
+                        >
+                          Edit
+                        </Button>
+                      )}
+                      {canDelete && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          icon={<TrashIcon className="w-4 h-4 text-red-600" />}
+                          onClick={() => handleDeleteClient(client.id)}
+                          title="Delete Client"
+                        >
+                          Delete
+                        </Button>
+                      )}
                     </div>
                   </Td>
                 </Tr>
