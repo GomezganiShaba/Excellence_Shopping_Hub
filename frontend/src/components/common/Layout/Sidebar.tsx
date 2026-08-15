@@ -60,11 +60,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
                 E
               </div>
               <div className="flex flex-col min-w-0">
-                <h1 className="text-lg font-extrabold text-white tracking-tight leading-none flex items-center gap-1">
-                  Excellence <span className="text-[#f58926] font-extrabold text-lg">Hub</span>
+                <h1 className="text-lg font-black text-white tracking-tight leading-none">
+                  Excellence
                 </h1>
-                <p className="text-slate-300 text-[10px] font-bold tracking-wider uppercase truncate mt-1">
-                  OPERATIONS RBAC
+                <p className="text-[#f58926] text-[10px] font-bold tracking-[0.15em] uppercase truncate mt-0.5">
+                  Shopping Hub
                 </p>
               </div>
             </div>
