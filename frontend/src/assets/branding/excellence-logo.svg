@@ -1,0 +1,37 @@
+<svg width="400" height="120" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- ESH Shield Emblem Icon -->
+  <g transform="translate(10, 5)">
+    <!-- Outer Shield Outline -->
+    <path
+      d="M10 12 C10 12 50 2 90 12 V55 C90 85 50 112 50 112 C50 112 10 85 10 55 Z"
+      fill="#FFFFFF"
+      stroke="#f58926"
+      stroke-width="6"
+      stroke-linejoin="round"
+    />
+    <!-- Inner Shield Inset Line -->
+    <path
+      d="M18 20 C18 20 50 12 82 20 V53 C82 78 50 100 50 100 C50 100 18 78 18 53 Z"
+      stroke="#f58926"
+      stroke-width="3"
+      stroke-opacity="0.85"
+      fill="none"
+    />
+    <!-- ESH Monogram Lettering -->
+    <g fill="#f58926" font-weight="900" font-family="'Georgia', 'Times New Roman', serif" text-anchor="middle">
+      <text x="32" y="66" font-size="36" letter-spacing="-1">E</text>
+      <text x="50" y="74" font-size="34" fill="#f58926" stroke="#FFFFFF" stroke-width="2">S</text>
+      <text x="68" y="66" font-size="36" letter-spacing="-1">H</text>
+    </g>
+  </g>
+
+  <!-- Typography: Excellence -->
+  <text x="130" y="58" font-family="'Georgia', 'Garamond', 'Times New Roman', serif" font-weight="900" font-size="52" fill="#f58926" letter-spacing="-1">
+    Excellence
+  </text>
+
+  <!-- Typography: S h o p p i n g   H u b -->
+  <text x="132" y="90" font-family="'Inter', 'Helvetica', 'Arial', sans-serif" font-weight="800" font-size="20" fill="#f58926" letter-spacing="8" word-spacing="12">
+    Shopping Hub
+  </text>
+</svg>

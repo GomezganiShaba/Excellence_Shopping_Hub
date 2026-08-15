@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { FormInput } from '../../components/common/UI/Input/FormInput';
+import { BrandLogo } from '../../components/common/UI/BrandLogo';
 import { toast } from 'react-hot-toast';
 import { motion } from 'framer-motion';
 
@@ -12,6 +13,7 @@ import {
   EyeSlashIcon,
   UserGroupIcon
 } from '@heroicons/react/24/outline';
+
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -98,20 +100,8 @@ export const LoginPage: React.FC = () => {
           <div className="p-8 sm:p-10 bg-white/80 border border-white/50 backdrop-blur-md rounded-2xl shadow-xl flex flex-col gap-6">
             
             {/* Brand Header */}
-            <div className="flex flex-col items-center gap-2 text-center border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-[#f58926] text-white flex items-center justify-center font-black text-xl shadow-lg shadow-amber-500/20">
-                  E
-                </div>
-                <div className="flex flex-col text-left">
-                  <h1 className="text-2xl font-black text-slate-900 tracking-tight leading-none">
-                    Excellence
-                  </h1>
-                  <p className="text-[#f58926] text-[11px] font-bold tracking-[0.18em] uppercase mt-0.5">
-                    Shopping Hub
-                  </p>
-                </div>
-              </div>
+            <div className="flex flex-col items-center justify-center text-center border-b border-slate-100 pb-4">
+              <BrandLogo variant="full" theme="light" size="lg" className="justify-center" />
             </div>
 
             <div className="text-center">

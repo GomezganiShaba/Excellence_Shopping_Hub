@@ -1,6 +1,8 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../hooks/useAuth';
+import { BrandLogo } from '../UI/BrandLogo';
+
 import {
   HomeIcon,
   ShoppingCartIcon,
@@ -52,22 +54,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
       }`}
     >
       {/* Sidebar Header */}
-      <div className="px-5 py-4.5 border-b border-slate-800/60 bg-slate-950/30">
+      <div className="px-4 py-4 border-b border-slate-800/60 bg-slate-950/30">
         {!collapsed ? (
-          <div className="flex items-center justify-between gap-3 animate-fade-in">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-[#f58926] text-white flex items-center justify-center font-black shadow-md shrink-0">
-                E
-              </div>
-              <div className="flex flex-col min-w-0">
-                <h1 className="text-lg font-black text-white tracking-tight leading-none">
-                  Excellence
-                </h1>
-                <p className="text-[#f58926] text-[10px] font-bold tracking-[0.15em] uppercase truncate mt-0.5">
-                  Shopping Hub
-                </p>
-              </div>
-            </div>
+          <div className="flex items-center justify-between gap-2 animate-fade-in">
+            <BrandLogo variant="full" theme="dark" size="md" />
 
             <button
               onClick={onToggle}
@@ -80,9 +70,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-3 animate-fade-in py-1">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-[#f58926] text-white flex items-center justify-center font-black shadow-md">
-              E
-            </div>
+            <BrandLogo variant="icon" theme="dark" size="sm" />
             <button
               onClick={onToggle}
               aria-label="Expand sidebar"
