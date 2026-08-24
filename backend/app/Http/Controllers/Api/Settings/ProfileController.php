@@ -41,8 +41,18 @@ class ProfileController extends Controller
 
         $user->update([
             'password' => Hash::make($request->password),
+<<<<<<< HEAD
+            'must_change_password' => false,
+        ]);
+
+        return response()->json([
+            'message' => 'Password updated successfully.',
+            'user' => $user->fresh()
+        ]);
+=======
         ]);
 
         return response()->json(['message' => 'Password updated successfully.']);
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
     }
 }

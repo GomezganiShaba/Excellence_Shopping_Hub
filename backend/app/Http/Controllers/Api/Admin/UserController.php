@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
+<<<<<<< HEAD
+use Illuminate\Support\Str;
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
 
 class UserController extends Controller
 {
@@ -55,7 +59,11 @@ class UserController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+<<<<<<< HEAD
+            'password' => ['nullable', $passwordRules],
+=======
             'password' => ['required', $passwordRules],
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
             'role' => ['required', Rule::in(['admin', 'manager', 'sales', 'staff'])],
             'phone' => ['nullable', 'string', 'max:50'],
             'permissions' => ['nullable', 'array'],
@@ -63,9 +71,20 @@ class UserController extends Controller
             'is_active' => ['sometimes', 'boolean'],
         ]);
 
+<<<<<<< HEAD
+        // Auto-generate strong temporary password if not provided
+        $plainPassword = $request->filled('password')
+            ? $data['password']
+            : (Str::random(4) . Str::upper(Str::random(4)) . rand(100, 999) . '@#');
+
+        $data['password'] = Hash::make($plainPassword);
+        $data['is_active'] = $request->boolean('is_active', true);
+        $data['must_change_password'] = true;
+=======
         $plainPassword = $data['password'];
         $data['password'] = Hash::make($plainPassword);
         $data['is_active'] = $request->boolean('is_active', true);
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
 
         $user = User::create($data);
 
@@ -77,7 +96,15 @@ class UserController extends Controller
             logger()->warning('Failed to send welcome email to ' . $user->email . ': ' . $e->getMessage());
         }
 
+<<<<<<< HEAD
+        return response()->json([
+            'user' => $user,
+            'temporary_password' => $plainPassword,
+            'message' => 'User account created and temporary credentials generated successfully.'
+        ], 201);
+=======
         return response()->json(['user' => $user], 201);
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
     }
 
     /**
