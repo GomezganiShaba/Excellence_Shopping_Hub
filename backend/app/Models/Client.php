@@ -42,6 +42,7 @@ class Client extends Model
         'last_order_date' => 'datetime',
     ];
 
+<<<<<<< HEAD
     protected $appends = ['name'];
 
     public function getNameAttribute(): string
@@ -49,6 +50,8 @@ class Client extends Model
         return $this->company_name ?: ($this->contact_person ?: 'Client');
     }
 
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
     protected static function booted(): void
     {
         static::creating(fn (self $client) => $client->id ??= (string) Str::uuid());

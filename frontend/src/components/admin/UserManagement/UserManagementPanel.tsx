@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Card } from '../../common/UI/Card/Card'
 import { Badge } from '../../common/UI/Badge/Badge'
+<<<<<<< HEAD
 import { 
   MagnifyingGlassIcon, 
   UserPlusIcon, 
@@ -16,15 +17,24 @@ import { settingsApi } from '../../../api/settings/settingsApi'
 import { toast } from 'react-hot-toast'
 import { FormInput } from '../../common/UI/Input/FormInput'
 import { GradientButton } from '../../common/UI/Button/GradientButton'
+=======
+import { MagnifyingGlassIcon, UserPlusIcon, CheckCircleIcon, XCircleIcon } from '@heroicons/react/24/outline'
+import { apiClient } from '../../../api/client'
+import { toast } from 'react-hot-toast'
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
 
 interface AdminUser {
   id: string
   name: string
   email: string
   role: string
+<<<<<<< HEAD
   phone?: string
   is_active: boolean
   must_change_password?: boolean
+=======
+  is_active: boolean
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
   last_login_at?: string
 }
 
@@ -33,6 +43,7 @@ export const UserManagementPanel: React.FC = () => {
   const [query, setQuery] = useState('')
   const [isLoading, setIsLoading] = useState(true)
 
+<<<<<<< HEAD
   // Create User Modal State
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [formName, setFormName] = useState('')
@@ -57,18 +68,29 @@ export const UserManagementPanel: React.FC = () => {
   const [newPasswordVal, setNewPasswordVal] = useState('')
   const [isResetting, setIsResetting] = useState(false)
 
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
   const fetchUsers = async () => {
     try {
       setIsLoading(true)
       const { data } = await apiClient.get('/admin/users')
       setUsers(data.data || data || [])
     } catch {
+<<<<<<< HEAD
       // Fallback sample users if offline
       setUsers([
         { id: '1', name: 'System Administrator', email: 'admin@excellencehub.com', role: 'admin', is_active: true },
         { id: '2', name: 'Operations Manager', email: 'ops@excellence.com', role: 'manager', is_active: true },
         { id: '3', name: 'Sales Personnel', email: 'sales@excellence.com', role: 'sales', is_active: true },
         { id: '4', name: 'Support Staff', email: 'staff@excellence.com', role: 'staff', is_active: true },
+=======
+      // Fallback sample users if non-admin or offline
+      setUsers([
+        { id: '1', name: 'System Administrator', email: 'admin@excellencehub.com', role: 'admin', is_active: true },
+        { id: '2', name: 'Operations Manager', email: 'ops@excellence.com', role: 'manager', is_active: true },
+        { id: '3', name: 'Sales Staff', email: 'sales@excellence.com', role: 'staff', is_active: true },
+        { id: '4', name: 'Demo Staff', email: 'demo@excellencehub.com', role: 'staff', is_active: true },
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
       ])
     } finally {
       setIsLoading(false)
@@ -92,6 +114,7 @@ export const UserManagementPanel: React.FC = () => {
     }
   }
 
+<<<<<<< HEAD
   const handleDeleteUser = async (user: AdminUser) => {
     if (!window.confirm(`Are you sure you want to permanently delete ${user.name} (${user.email})?`)) {
       return
@@ -175,6 +198,8 @@ export const UserManagementPanel: React.FC = () => {
     toast.success('Credentials copied to clipboard!')
   }
 
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
   const filteredUsers = users.filter(
     (u) =>
       u.name.toLowerCase().includes(query.toLowerCase()) ||
@@ -187,7 +212,11 @@ export const UserManagementPanel: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-base font-bold text-slate-800">User Management & Access Control</h3>
+<<<<<<< HEAD
           <p className="text-xs text-slate-400">Admin control panel for staff accounts, roles, and automated credential generation.</p>
+=======
+          <p className="text-xs text-slate-400">Admin control panel for staff accounts, roles, and status toggles.</p>
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
         </div>
         <div className="flex items-center gap-3">
           <div className="relative">
@@ -201,7 +230,11 @@ export const UserManagementPanel: React.FC = () => {
             <MagnifyingGlassIcon className="w-4 h-4 text-slate-400 absolute left-3 top-2" />
           </div>
           <button
+<<<<<<< HEAD
             onClick={() => setShowCreateModal(true)}
+=======
+            onClick={() => toast.success('Open create user modal from Settings')}
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
             className="flex items-center gap-1.5 bg-[#f58926] hover:bg-[#d97316] text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-md shadow-[#f58926]/20"
           >
             <UserPlusIcon className="w-4 h-4" />
@@ -217,18 +250,29 @@ export const UserManagementPanel: React.FC = () => {
               <th className="py-3 px-4">User</th>
               <th className="py-3 px-4">Role</th>
               <th className="py-3 px-4">Status</th>
+<<<<<<< HEAD
               <th className="py-3 px-4">Security Status</th>
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
               <th className="py-3 px-4 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-50 text-slate-600 font-medium">
             {isLoading ? (
               <tr>
+<<<<<<< HEAD
                 <td colSpan={5} className="py-6 text-center text-slate-400">Loading users...</td>
               </tr>
             ) : filteredUsers.length === 0 ? (
               <tr>
                 <td colSpan={5} className="py-6 text-center text-slate-400">No users match query.</td>
+=======
+                <td colSpan={4} className="py-6 text-center text-slate-400">Loading users...</td>
+              </tr>
+            ) : filteredUsers.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="py-6 text-center text-slate-400">No users match query.</td>
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
               </tr>
             ) : (
               filteredUsers.map((user) => (
@@ -244,8 +288,11 @@ export const UserManagementPanel: React.FC = () => {
                           ? 'bg-purple-100 text-purple-700'
                           : user.role === 'manager'
                           ? 'bg-blue-100 text-blue-700'
+<<<<<<< HEAD
                           : user.role === 'sales'
                           ? 'bg-emerald-100 text-emerald-700'
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
                           : 'bg-slate-100 text-slate-700'
                       }`}
                     >
@@ -257,6 +304,7 @@ export const UserManagementPanel: React.FC = () => {
                       {user.is_active ? 'Active ✅' : 'Inactive ❌'}
                     </Badge>
                   </td>
+<<<<<<< HEAD
                   <td className="py-3 px-4">
                     {user.must_change_password ? (
                       <span className="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">
@@ -297,6 +345,23 @@ export const UserManagementPanel: React.FC = () => {
                     >
                       <TrashIcon className="w-4 h-4 inline" />
                     </button>
+=======
+                  <td className="py-3 px-4 text-right">
+                    <button
+                      onClick={() => handleToggleStatus(user)}
+                      className="text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
+                    >
+                      {user.is_active ? (
+                        <span className="flex items-center justify-end gap-1 text-amber-600 hover:text-amber-800">
+                          <XCircleIcon className="w-4 h-4" /> Deactivate
+                        </span>
+                      ) : (
+                        <span className="flex items-center justify-end gap-1 text-emerald-600 hover:text-emerald-800">
+                          <CheckCircleIcon className="w-4 h-4" /> Activate
+                        </span>
+                      )}
+                    </button>
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
                   </td>
                 </tr>
               ))
@@ -304,6 +369,7 @@ export const UserManagementPanel: React.FC = () => {
           </tbody>
         </table>
       </div>
+<<<<<<< HEAD
 
       {/* CREATE USER MODAL */}
       {showCreateModal && (
@@ -520,6 +586,8 @@ export const UserManagementPanel: React.FC = () => {
           </div>
         </div>
       )}
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
     </Card>
   )
 }

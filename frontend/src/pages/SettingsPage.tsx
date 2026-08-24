@@ -36,7 +36,10 @@ interface SystemUser {
   role: string;
   phone: string | null;
   is_active: boolean;
+<<<<<<< HEAD
   must_change_password?: boolean;
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
   last_login_at: string | null;
   permissions: string[] | null;
 }
@@ -126,6 +129,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
   const [formPassword, setFormPassword] = useState('');
   const [_formConfirmPassword, setFormConfirmPassword] = useState('');
   const [formPermissions, setFormPermissions] = useState('');
+<<<<<<< HEAD
   const [autoGeneratePassword, setAutoGeneratePassword] = useState(true);
   const [createdUserCredentials, setCreatedUserCredentials] = useState<{
     name: string;
@@ -133,6 +137,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
     role: string;
     temporary_password?: string;
   } | null>(null);
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
 
   // System Configuration States
   const [_systemSettings, setSystemSettings] = useState<SystemSetting[]>([]);
@@ -361,6 +367,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
         name: formName,
         email: formEmail,
         role: formRole,
+<<<<<<< HEAD
         phone: formPhone || undefined,
         is_active: formIsActive,
         permissions: permsArray.length ? permsArray : undefined,
@@ -370,10 +377,19 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
       if (!autoGeneratePassword && formPassword) {
         payload.password = formPassword;
       }
+=======
+        phone: formPhone,
+        is_active: formIsActive,
+        permissions: permsArray,
+      };
+
+      if (formPassword) payload.password = formPassword;
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
 
       if (editingUser) {
         await settingsApi.updateUser(editingUser.id, payload);
         toast.success('User details updated successfully.');
+<<<<<<< HEAD
         setShowUserModal(false);
       } else {
         const res = await settingsApi.createUser(payload);
@@ -393,6 +409,13 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
       setFormName(''); setFormEmail(''); setFormRole('staff'); setFormPhone('');
       setFormIsActive(true); setFormPassword(''); setFormConfirmPassword('');
       setFormPermissions(''); setAutoGeneratePassword(true);
+=======
+      } else {
+        await settingsApi.createUser(payload);
+        toast.success('New user created successfully.');
+      }
+      setShowUserModal(false);
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
       loadUsers(currentPage);
     } catch (err: any) {
       toast.error(err.response?.data?.message || 'Failed to save user.');
@@ -658,7 +681,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
                 </button>
                 <GradientButton onClick={() => {
                   setEditingUser(null);
+<<<<<<< HEAD
                   setFormName(''); setFormEmail(''); setFormRole('staff'); setFormPhone(''); setFormIsActive(true); setFormPassword(''); setFormConfirmPassword(''); setFormPermissions(''); setAutoGeneratePassword(true);
+=======
+                  setFormName(''); setFormEmail(''); setFormRole('staff'); setFormPhone(''); setFormIsActive(true); setFormPassword(''); setFormConfirmPassword(''); setFormPermissions('');
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
                   setShowUserModal(true);
                 }}>
                   <PlusIcon className="w-4 h-4 inline mr-1" /> Create New User
@@ -676,7 +703,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
                       <th className="py-3 px-4">User</th>
                       <th className="py-3 px-4">Role</th>
                       <th className="py-3 px-4">Status</th>
+<<<<<<< HEAD
                       <th className="py-3 px-4">Password</th>
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
                       <th className="py-3 px-4">Last Login</th>
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
@@ -695,6 +725,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
                         <td className="py-3 px-4">
                           <StatusBadge type="status" value={u.is_active} />
                         </td>
+<<<<<<< HEAD
                         <td className="py-3 px-4">
                           {u.must_change_password ? (
                             <span className="inline-block px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
@@ -704,6 +735,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
                             <span className="text-xs text-slate-500">✅ Secured</span>
                           )}
                         </td>
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
                         <td className="py-3 px-4 text-xs text-slate-400">
                           {u.last_login_at ? new Date(u.last_login_at).toLocaleString() : 'Never'}
                         </td>
@@ -1122,6 +1155,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
                     <option value="staff">Staff</option>
                   </select>
                 </div>
+<<<<<<< HEAD
                 <FormInput label="Phone Number (Optional)" value={formPhone} onChange={(e) => setFormPhone(e.target.value)} />
 
                 {!editingUser && (
@@ -1150,19 +1184,30 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
                   </div>
                 )}
 
+=======
+                <FormInput label="Phone Number" value={formPhone} onChange={(e) => setFormPhone(e.target.value)} />
+                {!editingUser && (
+                  <FormInput label="Initial Password" type="password" value={formPassword} onChange={(e) => setFormPassword(e.target.value)} required />
+                )}
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
                 <div className="flex items-center gap-2">
                   <input type="checkbox" checked={formIsActive} onChange={(e) => setFormIsActive(e.target.checked)} className="rounded border-slate-800 text-excellence-gold" />
                   <label className="text-sm text-slate-300">Account Active</label>
                 </div>
                 <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
                   <button type="button" onClick={() => setShowUserModal(false)} className="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl text-sm font-semibold">Cancel</button>
+<<<<<<< HEAD
                   <GradientButton type="submit">{editingUser ? 'Update User' : 'Create Account & Send Email'}</GradientButton>
+=======
+                  <GradientButton type="submit">{editingUser ? 'Update User' : 'Create Account'}</GradientButton>
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
                 </div>
               </form>
             </div>
           </div>
         )}
 
+<<<<<<< HEAD
         {/* Credential Reveal Modal — shown after successful user creation */}
         {createdUserCredentials && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
@@ -1217,6 +1262,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ defaultTab = 'profil
           </div>
         )}
 
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
         {/* Reset Password Modal */}
         {showResetModal && resetUserTarget && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">

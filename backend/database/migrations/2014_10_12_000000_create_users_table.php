@@ -20,7 +20,10 @@ return new class extends Migration
             $table->jsonb('preferences')->nullable();
             $table->jsonb('permissions')->nullable();
             $table->boolean('is_active')->default(true)->index();
+<<<<<<< HEAD
             $table->boolean('must_change_password')->default(false)->index();
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
             $table->timestamp('last_login_at')->nullable();
             $table->ipAddress('last_login_ip')->nullable();
             $table->rememberToken();

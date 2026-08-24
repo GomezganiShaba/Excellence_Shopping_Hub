@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -49,3 +50,5 @@ class Currency extends Model
         return $query->where('is_base', true);
     }
 }
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a

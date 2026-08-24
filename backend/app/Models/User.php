@@ -27,7 +27,10 @@ class User extends Authenticatable
         'preferences',
         'permissions',
         'is_active',
+<<<<<<< HEAD
         'must_change_password',
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
         'last_login_at',
         'last_login_ip',
     ];
@@ -43,7 +46,10 @@ class User extends Authenticatable
         'preferences' => 'array',
         'permissions' => 'array',
         'is_active' => 'boolean',
+<<<<<<< HEAD
         'must_change_password' => 'boolean',
+=======
+>>>>>>> 09465e87183d1438295740e1002a2606739bd01a
         'last_login_at' => 'datetime',
     ];
 
